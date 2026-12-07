@@ -15,4 +15,16 @@ describe('getBackendZeroUrl', () => {
       API_ENDPOINTS[Chain.Network.Preprod].root,
     )
   })
+
+  it('keeps the legacy preprod API mapped to preprod for existing wallets', () => {
+    expect(
+      getBackendZeroUrl('https://preprod-backend.yoroiwallet.com/api'),
+    ).toBe(API_ENDPOINTS[Chain.Network.Preprod].root)
+  })
+
+  it('does not classify unrelated hosts by a matching URL substring', () => {
+    expect(
+      getBackendZeroUrl('https://api-preprod.morrowwallet.com.example.org/api'),
+    ).toBe(API_ENDPOINTS[Chain.Network.Mainnet].root)
+  })
 })
