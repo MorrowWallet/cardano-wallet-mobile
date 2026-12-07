@@ -11,7 +11,7 @@ describe('API_ENDPOINTS', () => {
   it('should have root and legacy endpoints for Mainnet', () => {
     const mainnet = API_ENDPOINTS[Chain.Network.Mainnet]
     expect(mainnet.root).toBe('https://zero.yoroiwallet.com')
-    expect(mainnet.legacy).toBe('https://api.yoroiwallet.com')
+    expect(mainnet.legacy).toBe('https://api.morrowwallet.com')
   })
 
   it('should have root and legacy endpoints for Preprod', () => {
@@ -19,7 +19,7 @@ describe('API_ENDPOINTS', () => {
     expect(preprod.root).toBe(
       'https://yoroi-backend-zero-preprod.emurgornd.com',
     )
-    expect(preprod.legacy).toBe('https://preprod-backend.yoroiwallet.com')
+    expect(preprod.legacy).toBe('https://api-preprod.morrowwallet.com')
   })
 
   it('should be frozen (immutable)', () => {
