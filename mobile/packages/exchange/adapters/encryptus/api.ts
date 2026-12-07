@@ -52,11 +52,11 @@ const EncryptusApiResponseSchema = z.object({
 export const encryptusApiConfig = freeze(
   {
     production: {
-      getBaseUrl: 'https://api.yoroiwallet.com/api/v2/encryptus/payoutlink',
+      getBaseUrl: 'https://api.morrowwallet.com/api/v2/encryptus/payoutlink',
     },
     sandbox: {
       getBaseUrl:
-        'https://preprod-backend.yoroiwallet.com/api/v2/encryptus/payoutlink',
+        'https://api-preprod.morrowwallet.com/api/v2/encryptus/payoutlink',
     },
   },
   true,

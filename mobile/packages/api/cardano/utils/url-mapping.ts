@@ -6,10 +6,10 @@ import {API_ENDPOINTS} from '../api/config'
  * Get backend-zero base URL from legacy API URL
  */
 export const getBackendZeroUrl = (legacyApiUrl: string): string => {
-  if (legacyApiUrl.includes('api.yoroiwallet.com')) {
+  if (legacyApiUrl.includes('api.morrowwallet.com')) {
     return API_ENDPOINTS[Chain.Network.Mainnet].root
   }
-  if (legacyApiUrl.includes('preprod-backend.yoroiwallet.com')) {
+  if (legacyApiUrl.includes('api-preprod.morrowwallet.com')) {
     return API_ENDPOINTS[Chain.Network.Preprod].root
   }
   // Default to mainnet if can't determine

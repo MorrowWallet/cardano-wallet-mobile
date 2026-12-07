@@ -7,11 +7,11 @@ export const API_ENDPOINTS: Readonly<
 > = freeze({
   [Chain.Network.Mainnet]: {
     root: 'https://zero.yoroiwallet.com',
-    legacy: 'https://api.yoroiwallet.com',
+    legacy: 'https://api.morrowwallet.com',
   },
   [Chain.Network.Preprod]: {
     root: 'https://yoroi-backend-zero-preprod.emurgornd.com',
-    legacy: 'https://preprod-backend.yoroiwallet.com',
+    legacy: 'https://api-preprod.morrowwallet.com',
   },
   [Chain.Network.Preview]: {
     root: 'https://yoroi-backend-zero-preview.emurgornd.com',
