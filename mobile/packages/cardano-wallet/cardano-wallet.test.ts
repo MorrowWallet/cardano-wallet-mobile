@@ -438,7 +438,7 @@ describe('CardanoWallet', () => {
         await wallet[syncMethod]({tipStatus: backendTip})
 
         expect(getTipStatusSpy).toHaveBeenCalledWith(
-          'https://preprod-backend.yoroiwallet.com/api',
+          'https://api-preprod.morrowwallet.com/api',
         )
         expect(fetchHistorySpy).toHaveBeenCalled()
         for (const [request] of fetchHistorySpy.mock.calls) {

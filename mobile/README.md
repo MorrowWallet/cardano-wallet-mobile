@@ -1,6 +1,8 @@
-# Yoroi Mobile Wallet
+# Morrow Wallet Mobile
 
-A secure, multi-platform Cardano wallet built with React Native and Expo. Yoroi provides a user-friendly interface for managing ADA and other Cardano-based assets across iOS and Android platforms.
+Visit [morrowwallet.com](https://morrowwallet.com) for the Morrow Wallet website.
+
+A multi-platform Cardano wallet built with React Native and Expo for managing ADA and other Cardano-based assets on iOS and Android.
 
 ## Table of Contents
 
@@ -82,8 +84,8 @@ asdf install
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/emurgo/yoroi.git
-   cd yoroi/mobile
+   git clone https://github.com/MorrowWallet/cardano-wallet-mobile.git
+   cd cardano-wallet-mobile/mobile
    ```
 
 2. **Install dependencies:**

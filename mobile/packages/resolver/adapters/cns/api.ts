@@ -34,7 +34,7 @@ export const isCnsDomain = (value: string) => value.endsWith(cnsSupportedTld)
 
 export const cnsApiConfig = {
   mainnet: {
-    baseUrl: 'https://api.yoroiwallet.com',
+    baseUrl: 'https://api.morrowwallet.com',
     cnsPolicyId: 'e0c4c2d7c4a0ed2cf786753fd845dee82c45512cee03e92adfd3fb8d',
     recordPolicyId: 'a1db6026bc00963c1a70af10cdd98f2304be5da44ae4af8f770dcfd3',
     recordAddress:
@@ -44,7 +44,7 @@ export const cnsApiConfig = {
     virtualSubdomainLevels: 3,
   },
   preprod: {
-    baseUrl: 'https://preprod-backend.yoroiwallet.com',
+    baseUrl: 'https://api-preprod.morrowwallet.com',
     cnsPolicyId: 'baefdc6c5b191be372a794cd8d40d839ec0dbdd3c28957267dc81700',
     recordPolicyId: 'a048db3b45c2aa5f1ad472338e6e6dea41a45f4350c8753a231403aa',
     recordAddress:

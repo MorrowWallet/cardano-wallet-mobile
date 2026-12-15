@@ -40,7 +40,7 @@ export const networkConfigs: Readonly<
       },
     },
 
-    legacyApiBaseUrl: 'https://api.yoroiwallet.com/api',
+    legacyApiBaseUrl: 'https://api.morrowwallet.com/api',
   },
   [Chain.Network.Preprod]: {
     blockchain: Network.Blockchains.Cardano,
@@ -60,7 +60,7 @@ export const networkConfigs: Readonly<
       },
     },
 
-    legacyApiBaseUrl: 'https://preprod-backend.yoroiwallet.com/api',
+    legacyApiBaseUrl: 'https://api-preprod.morrowwallet.com/api',
   },
   // NOTE: not supported yet on mobile
   [Chain.Network.Preview]: {
