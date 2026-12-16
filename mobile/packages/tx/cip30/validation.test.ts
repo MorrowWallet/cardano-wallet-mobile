@@ -2,7 +2,7 @@ import {CIP30TransactionError as SharedCIP30TransactionError} from '@yoroi/types
 
 import {CIP30TransactionError, validateTransactionCbor} from './validation'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   transactionValidationInfoJson: jest.fn(() =>
     JSON.stringify({inputsCount: 1, outputsCount: 1, fee: '1000000', ttl: 10}),
   ),
@@ -10,9 +10,8 @@ jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
 
 describe('CIP-30 validation', () => {
   it('rejects invalid hex without calling the native parser', () => {
-    const {transactionValidationInfoJson} = jest.requireMock(
-      '@yoroi-classic/cml-mobile-bridge',
-    )
+    const {transactionValidationInfoJson} =
+      jest.requireMock('cml-mobile-bridge')
     const result = validateTransactionCbor('invalid-hex!')
     expect(result).toEqual({
       valid: false,
@@ -23,9 +22,8 @@ describe('CIP-30 validation', () => {
   })
 
   it('maps parsed CML validation fields to existing warnings and errors', () => {
-    const {transactionValidationInfoJson} = jest.requireMock(
-      '@yoroi-classic/cml-mobile-bridge',
-    )
+    const {transactionValidationInfoJson} =
+      jest.requireMock('cml-mobile-bridge')
     transactionValidationInfoJson.mockReturnValueOnce(
       JSON.stringify({inputsCount: 0, outputsCount: 0, fee: '0', ttl: null}),
     )
@@ -41,9 +39,8 @@ describe('CIP-30 validation', () => {
   })
 
   it('rejects parser errors as a failed transaction parse', () => {
-    const {transactionValidationInfoJson} = jest.requireMock(
-      '@yoroi-classic/cml-mobile-bridge',
-    )
+    const {transactionValidationInfoJson} =
+      jest.requireMock('cml-mobile-bridge')
     transactionValidationInfoJson.mockImplementationOnce(() => {
       throw new Error('invalid transaction CBOR')
     })

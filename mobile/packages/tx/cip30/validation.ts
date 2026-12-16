@@ -1,6 +1,6 @@
 import {CIP30TransactionError} from '@yoroi/types'
 
-import {transactionValidationInfoJson} from '@yoroi-classic/cml-mobile-bridge'
+import {transactionValidationInfoJson} from 'cml-mobile-bridge'
 
 /** Transaction validation result. */
 export type TransactionValidationResult = {

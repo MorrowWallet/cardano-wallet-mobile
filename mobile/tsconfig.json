@@ -47,7 +47,8 @@
       "@yoroi/p2p-communication": ["./packages/p2p-communication"],
       "@yoroi/tx": ["./packages/tx"],
       "@yoroi/cardano-wallet": ["./packages/cardano-wallet"],
-      "@yoroi/wallet-manager": ["./packages/wallet-manager"]
+      "@yoroi/wallet-manager": ["./packages/wallet-manager"],
+      "cml-mobile-bridge": ["./native/cml/src/cml"]
     }
   }
 }

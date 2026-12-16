@@ -6,7 +6,7 @@ import {ZodError, ZodIssue} from 'zod'
 import {cnsCryptoAddress, handleCnsApiError} from './api'
 import {resolveAddress} from './api-helpers'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   resolveCnsAddressRecord: jest.fn(() => ({addressBech32: 'cns-address'})),
 }))
 jest.mock('./api-helpers')

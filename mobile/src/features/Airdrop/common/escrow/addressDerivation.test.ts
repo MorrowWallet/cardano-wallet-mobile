@@ -1,9 +1,9 @@
-import {deriveEscrowAddress as deriveEscrowAddressCml} from '@yoroi-classic/cml-mobile-bridge'
+import {deriveEscrowAddress as deriveEscrowAddressCml} from 'cml-mobile-bridge'
 
 import {deriveEscrowAddress} from './addressDerivation'
 import {ESCROW_SCRIPT_HASH} from './constants'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   deriveEscrowAddress: jest.fn(() => 'addr_test1script'),
 }))
 

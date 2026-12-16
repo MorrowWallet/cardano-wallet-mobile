@@ -5,7 +5,7 @@ import {
   validatePlutusData,
 } from './validation'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   hashPlutusDataCborHex: jest.fn(() => 'hash123'),
 }))
 
@@ -105,9 +105,7 @@ describe('datum validation', () => {
         type: 'inline',
         data: 'd8799f',
       }
-      const {hashPlutusDataCborHex} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {hashPlutusDataCborHex} = jest.requireMock('cml-mobile-bridge')
       const result = validatePlutusData(datum)
 
       expect(result.valid).toBe(true)
@@ -131,9 +129,7 @@ describe('datum validation', () => {
         type: 'inline',
         data: 'abcdef123456', // Valid hex format but invalid PlutusData
       }
-      const {hashPlutusDataCborHex} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {hashPlutusDataCborHex} = jest.requireMock('cml-mobile-bridge')
       hashPlutusDataCborHex.mockImplementationOnce(() => {
         throw new Error('Invalid Plutus data CBOR')
       })
@@ -178,9 +174,7 @@ describe('datum validation', () => {
         type: 'inline',
         data: 'invalid',
       }
-      const {hashPlutusDataCborHex} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {hashPlutusDataCborHex} = jest.requireMock('cml-mobile-bridge')
       hashPlutusDataCborHex.mockImplementationOnce(() => {
         throw new Error('Invalid data')
       })

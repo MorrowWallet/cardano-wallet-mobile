@@ -97,8 +97,7 @@ else
   export RUST_ANDROID_GRADLE_PYTHON_COMMAND=python3
 fi
 
-# Patch CML and MSL bridge modules to use the correct NDK version
-CML_BRIDGE_GRADLE_PROPS="${PROJECT_ROOT}/node_modules/@yoroi-classic/cml-mobile-bridge/android/gradle.properties"
+# Patch the MSL bridge module to use the correct NDK version
 MSL_BRIDGE_GRADLE_PROPS="${PROJECT_ROOT}/node_modules/@emurgo/msl-mobile-bridge-jsi/android/gradle.properties"
 
 patch_bridge_ndk_version() {
@@ -116,16 +115,15 @@ patch_bridge_ndk_version() {
   fi
 }
 
-patch_bridge_ndk_version "${CML_BRIDGE_GRADLE_PROPS}" "CmlMobileBridge"
 patch_bridge_ndk_version "${MSL_BRIDGE_GRADLE_PROPS}" "MslMobileBridge"
 
-# Prebuild Rust JNI libraries for Emurgo bridges (arm64)
+# Prebuild Rust JNI libraries for the native modules (all configured ABIs)
 cd android
 ./gradlew \
-  :yoroi-classic_cml-mobile-bridge:cargoBuildArm \
-  :yoroi-classic_cml-mobile-bridge:cargoBuildArm64 \
-  :yoroi-classic_cml-mobile-bridge:cargoBuildX86 \
-  :yoroi-classic_cml-mobile-bridge:cargoBuildX86_64 \
+  :cml-mobile-bridge:cargoBuildArm \
+  :cml-mobile-bridge:cargoBuildArm64 \
+  :cml-mobile-bridge:cargoBuildX86 \
+  :cml-mobile-bridge:cargoBuildX86_64 \
   :emurgo_msl-mobile-bridge-jsi:cargoBuildArm \
   :emurgo_msl-mobile-bridge-jsi:cargoBuildArm64 \
   :emurgo_msl-mobile-bridge-jsi:cargoBuildX86 \

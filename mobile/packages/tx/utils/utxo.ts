@@ -3,7 +3,7 @@
 import {primaryTokenId as defaultPrimaryTokenId} from '@yoroi/portfolio'
 import {Balance, Branded, Portfolio, TokenId} from '@yoroi/types'
 
-import {transactionUnspentOutputHex} from '@yoroi-classic/cml-mobile-bridge'
+import {transactionUnspentOutputHex} from 'cml-mobile-bridge'
 
 import {Addressing} from '../types'
 import {ModernUtxo} from '../utxo/models'

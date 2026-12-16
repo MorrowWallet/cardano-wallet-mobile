@@ -1,12 +1,12 @@
 // Cardano transaction utilities
 // Functions for transaction hashing, ID calculation, etc.
+import {BigNumber} from 'bignumber.js'
 import {
   stakeCredentialHexFromAddress,
   transactionIdHex,
   transactionValidationInfoJson,
   transactionWitnessSetHex,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {BigNumber} from 'bignumber.js'
+} from 'cml-mobile-bridge'
 
 /**
  * Hash a transaction to get its transaction hash

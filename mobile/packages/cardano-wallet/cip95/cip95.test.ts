@@ -1,13 +1,13 @@
 import {Balance} from '@yoroi/types'
 
+import {Buffer} from 'buffer'
 import {
   addressInfoFromAddress,
   derivePublicKeyFromAccountPathHex,
   deriveWalletPublicKeyHex,
   signWalletData,
   walletRootKeyHexFromEntropy,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {Buffer} from 'buffer'
+} from 'cml-mobile-bridge'
 
 import {getMasterKeyFromMnemonic} from '../mnemonic/mnemonic'
 import {mocks} from '../mocks/mocks/wallet'

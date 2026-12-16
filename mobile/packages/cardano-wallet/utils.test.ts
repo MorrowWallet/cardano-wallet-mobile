@@ -10,7 +10,7 @@ import {
   rewardAddressHexFromAccountPublicKey as nativeRewardAddressHexFromAccountPublicKey,
   stakeCredentialHexFromAddress as nativeStakeCredentialHexFromAddress,
   transactionUnspentOutputHex as nativeTransactionUnspentOutputHex,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {
   deriveRewardAddressDetails,
@@ -23,7 +23,7 @@ import {
   toSendTokenList,
 } from './utils'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressToHex: jest.fn(
     () =>
       '002f8b8dd5e6f03495f9753213d0594c8be5571496128d583ad781de78e56e8517f913420618dd04cfa84122f403ddae4ec09b1269279e61bf',

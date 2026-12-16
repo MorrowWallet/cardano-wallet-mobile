@@ -3,7 +3,7 @@
  *
  * Queries a service to get information about smart contract addresses
  */
-import {addressInfoFromAddress} from '@yoroi-classic/cml-mobile-bridge'
+import {addressInfoFromAddress} from 'cml-mobile-bridge'
 
 import {logger} from '~/kernel/logger/logger'
 

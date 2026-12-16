@@ -10,7 +10,7 @@ import {
   findReferenceScripts,
 } from './reference'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   scriptHashHexFromCbor: jest.fn((type: string) =>
     type === 'native' ? 'a'.repeat(56) : 'b'.repeat(56),
   ),

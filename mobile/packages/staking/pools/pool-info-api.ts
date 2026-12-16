@@ -1,6 +1,6 @@
 // PoolInfoApi types and utilities migrated from @emurgo/yoroi-lib
 // This file contains types, constants, and utility functions for pool information
-import {normalizePoolIdentifier as normalizePoolIdentifierWithCml} from '@yoroi-classic/cml-mobile-bridge'
+import {normalizePoolIdentifier as normalizePoolIdentifierWithCml} from 'cml-mobile-bridge'
 
 type PoolIdentity = {
   id: string

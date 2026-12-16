@@ -1,6 +1,6 @@
 import {Address, Balance, Branded} from '@yoroi/types'
 
-import {scriptHashHexFromCbor} from '@yoroi-classic/cml-mobile-bridge'
+import {scriptHashHexFromCbor} from 'cml-mobile-bridge'
 
 import {TransactionBuilderState} from '../transaction-builder/builder'
 import {ModernUtxo} from '../utxo/models'

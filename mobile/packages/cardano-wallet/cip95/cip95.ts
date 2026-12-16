@@ -1,7 +1,7 @@
 import {cardanoConfig} from '@yoroi/blockchains'
 import {Wallet} from '@yoroi/types'
 
-import {derivePublicKeyFromAccountPathHex} from '@yoroi-classic/cml-mobile-bridge'
+import {derivePublicKeyFromAccountPathHex} from 'cml-mobile-bridge'
 
 import {cip30ExtensionMaker} from '../cip30/cip30'
 import {YoroiWallet} from '../types'

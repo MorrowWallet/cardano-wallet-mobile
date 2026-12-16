@@ -4,7 +4,7 @@ import type {Portfolio} from '@yoroi/types'
 import {CmlReviewOutput, CmlTransactionReviewInfo} from '../types'
 import {formatCmlOutput, formatCmlWitnessSet} from './useFormattedTx'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn(() => ({hex: '70aa', isValid: true})),
   datumInfoFromOutputCborHex: jest.fn(() => 'null'),
 }))

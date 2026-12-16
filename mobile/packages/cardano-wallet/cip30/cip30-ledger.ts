@@ -14,7 +14,7 @@ import {
   addressInfoFromAddress,
   addressToHex,
   rewardAddressFromAddress,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {buildCoseSign1FromSignature, makeCip8Key} from '../cip8/cip8'
 import {assertHasAllSigners} from '../common/signatureUtils'

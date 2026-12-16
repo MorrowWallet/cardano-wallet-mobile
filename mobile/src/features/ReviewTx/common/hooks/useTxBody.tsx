@@ -1,4 +1,4 @@
-import {transactionReviewInfoJson} from '@yoroi-classic/cml-mobile-bridge'
+import {transactionReviewInfoJson} from 'cml-mobile-bridge'
 import * as React from 'react'
 
 import {cmlReviewBodyToTransactionBody} from '../review-info'

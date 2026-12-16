@@ -1,10 +1,7 @@
 import {RawUtxo} from '@yoroi/api'
 import {Branded} from '@yoroi/types'
 
-import {
-  transactionIdHex,
-  transactionReviewInfoJson,
-} from '@yoroi-classic/cml-mobile-bridge'
+import {transactionIdHex, transactionReviewInfoJson} from 'cml-mobile-bridge'
 
 import {createPendingUtxoOverlayFromCbor} from './pending-utxo-overlay'
 

@@ -2,11 +2,8 @@
 // Functions for working with Cardano assets and tokens
 import {Balance, TokenId} from '@yoroi/types'
 
-import {
-  valueFromAmountsHex,
-  valueFromHexInfoJson,
-} from '@yoroi-classic/cml-mobile-bridge'
 import {BigNumber} from 'bignumber.js'
+import {valueFromAmountsHex, valueFromHexInfoJson} from 'cml-mobile-bridge'
 
 import {RemoteUnspentOutput, SendToken} from '../types'
 

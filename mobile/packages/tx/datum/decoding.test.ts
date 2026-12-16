@@ -2,7 +2,7 @@ import {decodeDatum, decodeDatumToJson, formatDecodedDatum} from './decoding'
 import type {DecodedDatum} from './decoding'
 import type {Datum} from './types'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   decodePlutusDataCborHex: jest.fn(() =>
     JSON.stringify({type: 'integer', value: '42'}),
   ),
@@ -11,9 +11,7 @@ jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
 describe('datum decoding', () => {
   describe('decodeDatum', () => {
     it('should decode valid PlutusData hex', () => {
-      const {decodePlutusDataCborHex} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {decodePlutusDataCborHex} = jest.requireMock('cml-mobile-bridge')
       const result = decodeDatum('d8799f')
 
       expect(result).toEqual({
@@ -24,9 +22,7 @@ describe('datum decoding', () => {
     })
 
     it('should return null for invalid hex', () => {
-      const {decodePlutusDataCborHex} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {decodePlutusDataCborHex} = jest.requireMock('cml-mobile-bridge')
       decodePlutusDataCborHex.mockImplementationOnce(() => {
         throw new Error('Invalid hex')
       })
@@ -62,9 +58,7 @@ describe('datum decoding', () => {
         type: 'inline',
         data: 'invalid',
       }
-      const {decodePlutusDataCborHex} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {decodePlutusDataCborHex} = jest.requireMock('cml-mobile-bridge')
       decodePlutusDataCborHex.mockImplementationOnce(() => {
         throw new Error('Invalid')
       })

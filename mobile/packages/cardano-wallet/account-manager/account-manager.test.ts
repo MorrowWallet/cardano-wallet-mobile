@@ -6,7 +6,7 @@ import {
   icarusAddressBase58FromAccountPublicKeyHex,
   publicKeyHashHexFromRawHex,
   rewardAddressHexFromAccountPublicKey,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import * as cardanoApi from '../api/api'
 import {

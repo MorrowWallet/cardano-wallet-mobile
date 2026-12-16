@@ -17,7 +17,7 @@ import {
   resolveCip67Tag,
 } from './assets'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   valueFromAmountsHex: jest.fn(() => '82182aa0'),
   valueFromHexInfoJson: jest.fn(() => JSON.stringify({coin: '0', assets: []})),
 }))
@@ -25,9 +25,7 @@ jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
 describe('assets utils', () => {
   describe('serialized CML values', () => {
     it('encodes asset quantities as decimal strings through the CML bridge', () => {
-      const {valueFromAmountsHex} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {valueFromAmountsHex} = jest.requireMock('cml-mobile-bridge')
       const amounts = {
         '.': '900719925474099312345',
         [`${'ab'.repeat(28)}.00ff`]: '900719925474099312346',
@@ -47,9 +45,7 @@ describe('assets utils', () => {
     })
 
     it('decodes asset and lovelace amounts without Number conversion', () => {
-      const {valueFromHexInfoJson} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {valueFromHexInfoJson} = jest.requireMock('cml-mobile-bridge')
       valueFromHexInfoJson.mockReturnValue(
         JSON.stringify({
           coin: '900719925474099312345',
@@ -170,9 +166,7 @@ describe('assets utils', () => {
 
   describe('parseTokenList', () => {
     it('parses token list from serialized CML Value without numeric coercion', () => {
-      const {valueFromHexInfoJson} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {valueFromHexInfoJson} = jest.requireMock('cml-mobile-bridge')
       valueFromHexInfoJson.mockReturnValue(
         JSON.stringify({
           coin: '42',

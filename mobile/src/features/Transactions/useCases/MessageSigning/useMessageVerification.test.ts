@@ -1,10 +1,10 @@
 import {act, renderHook} from '@testing-library/react-native'
-import {verifyEd25519Signature} from '@yoroi-classic/cml-mobile-bridge'
 import {decode, encode} from 'cbor2'
+import {verifyEd25519Signature} from 'cml-mobile-bridge'
 
 import {useMessageVerification} from './useMessageVerification'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   verifyEd25519Signature: jest.fn(() => true),
   publicKeyHashHexFromRawHex: jest.fn(() => 'key-hash'),
   addressInfoFromAddress: jest.fn(),

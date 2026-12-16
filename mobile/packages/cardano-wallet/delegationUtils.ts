@@ -4,7 +4,7 @@ import {
   filterAddressesByStakingKey as filterAddressesByCmlStakingKey,
 } from '@yoroi/tx'
 
-import {normalizePoolIdentifier} from '@yoroi-classic/cml-mobile-bridge'
+import {normalizePoolIdentifier} from 'cml-mobile-bridge'
 import {sortBy} from 'lodash'
 
 import type {TimestampedCertMeta} from './transactionManager/transactionManager'

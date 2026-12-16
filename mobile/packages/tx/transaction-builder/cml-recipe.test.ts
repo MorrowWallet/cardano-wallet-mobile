@@ -1,8 +1,8 @@
 import {primaryTokenId} from '@yoroi/portfolio'
 import {Address, Balance, TransactionHash} from '@yoroi/types'
 
-import {addressToHex} from '@yoroi-classic/cml-mobile-bridge'
-import {buildTransactionRecipeCml} from '@yoroi-classic/cml-mobile-bridge'
+import {addressToHex} from 'cml-mobile-bridge'
+import {buildTransactionRecipeCml} from 'cml-mobile-bridge'
 
 import {CardanoHaskellConfig} from '../types'
 import {ModernUtxo} from '../utxo/models'
@@ -11,7 +11,7 @@ import type {TransactionBuilderState} from './builder'
 import {toCmlTransactionRecipeArguments} from './cml-recipe'
 import {buildCmlTransactionRecipe} from './cml-recipe'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressToHex: jest.fn(() => `01${'00'.repeat(28)}`),
   buildTransactionRecipeCml: jest.fn(() => ({cborHex: '84a0a0f5', fee: '100'})),
 }))

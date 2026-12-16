@@ -1,12 +1,12 @@
 import {primaryTokenId} from '@yoroi/portfolio'
 import {Address, Balance, TransactionHash} from '@yoroi/types'
 
-import {addressToHex} from '@yoroi-classic/cml-mobile-bridge'
+import {addressToHex} from 'cml-mobile-bridge'
 
 import {ModernUtxo} from '../utxo/models'
 import {cmlAssetsFromAmounts, cmlPaymentInputFromUtxo} from './cml-value'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressToHex: jest.fn(() => `01${'00'.repeat(28)}`),
 }))
 

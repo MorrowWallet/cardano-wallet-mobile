@@ -38,11 +38,11 @@ import {
 // TransactionInfo is kept internally for deprecated code - import directly from source
 import type {TransactionInfo} from '@yoroi/types'
 
+import BigNumber from 'bignumber.js'
 import {
   derivePublicKeyFromAccountPathHex,
   publicKeyHashHexFromRawHex,
-} from '@yoroi-classic/cml-mobile-bridge'
-import BigNumber from 'bignumber.js'
+} from 'cml-mobile-bridge'
 import {noop} from 'lodash'
 import {Observable} from 'rxjs'
 

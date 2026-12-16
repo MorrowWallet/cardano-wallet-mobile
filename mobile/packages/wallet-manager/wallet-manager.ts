@@ -14,11 +14,11 @@ import {getLogger, throwLoggedError} from '@yoroi/logger'
 import {Chain, HW, Network, Portfolio, Wallet} from '@yoroi/types'
 
 import {walletChecksum} from '@emurgo/cip4-js'
+import {Buffer} from 'buffer'
 import {
   addressToHex as cmlAddressToHex,
   rewardAddressFromAddress,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {Buffer} from 'buffer'
+} from 'cml-mobile-bridge'
 import {freeze} from 'immer'
 import {BehaviorSubject, Observable, Subscription} from 'rxjs'
 import {v4} from 'uuid'

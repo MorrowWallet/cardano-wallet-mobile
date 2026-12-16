@@ -1,7 +1,7 @@
 import {primaryTokenId} from '@yoroi/portfolio'
 import {BalanceQuantity, Portfolio, TokenId} from '@yoroi/types'
 
-import {transactionUnspentOutputHex} from '@yoroi-classic/cml-mobile-bridge'
+import {transactionUnspentOutputHex} from 'cml-mobile-bridge'
 
 import {rawUtxoToModernUtxo} from './utxo'
 import type {RawUtxo} from './utxo'

@@ -2,11 +2,8 @@ import {RawUtxo} from '@yoroi/api'
 import {CurrentStateUtxo, PendingUtxoOverlay} from '@yoroi/tx'
 import {Branded} from '@yoroi/types'
 
-import {
-  transactionIdHex,
-  transactionReviewInfoJson,
-} from '@yoroi-classic/cml-mobile-bridge'
 import {Buffer} from 'buffer'
+import {transactionIdHex, transactionReviewInfoJson} from 'cml-mobile-bridge'
 
 type TransactionInput = {transactionIdHex: string; index: string}
 type TransactionOutput = {

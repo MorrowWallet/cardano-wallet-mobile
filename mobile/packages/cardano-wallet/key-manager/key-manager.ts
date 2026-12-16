@@ -1,11 +1,11 @@
 import {cardanoConfig} from '@yoroi/blockchains'
 import {Wallet} from '@yoroi/types'
 
+import {mnemonicToEntropy} from 'bip39'
 import {
   deriveAccountPublicKeyHex,
   walletRootKeyHexFromEntropy,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {mnemonicToEntropy} from 'bip39'
+} from 'cml-mobile-bridge'
 import {freeze} from 'immer'
 
 export const keyManager =

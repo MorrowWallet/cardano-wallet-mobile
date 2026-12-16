@@ -49,6 +49,7 @@ function withAppTurboModuleProvider(config) {
 
     // Add the pod dependency after use_react_native!
     const podDependency = `  pod 'AppTurboModuleProvider', :path => '../cpp/AppTurboModuleProvider.podspec'`;
+    const cmlPodDependency = `  pod 'cml-mobile-bridge', :path => '../native/cml/cml-mobile-bridge.podspec'`;
 
     // Find the use_react_native! block and add the pod after it
     // This regex handles multiline blocks with parentheses
@@ -59,6 +60,16 @@ function withAppTurboModuleProvider(config) {
       if (match) {
         const replacement = match[1] + '\n\n' + podDependency;
         podfilePath.contents = podfilePath.contents.replace(useReactNativeRegex, replacement);
+      }
+    }
+
+    if (!podfilePath.contents.includes("pod 'cml-mobile-bridge'")) {
+      const match = podfilePath.contents.match(useReactNativeRegex);
+      if (match) {
+        podfilePath.contents = podfilePath.contents.replace(
+          useReactNativeRegex,
+          match[1] + '\n\n' + cmlPodDependency,
+        );
       }
     }
 

@@ -498,8 +498,8 @@ Configuration files are located in the root directory:
 **Build fails with Rust errors:**
 
 ```bash
-# Clean and rebuild the CML Rust bridge
-cd node_modules/@yoroi-classic/cml-mobile-bridge/rust
+# Clean and rebuild the app's CML Rust module
+cd native/cml/rust
 cargo clean
 cargo build --release --target aarch64-apple-ios
 ```

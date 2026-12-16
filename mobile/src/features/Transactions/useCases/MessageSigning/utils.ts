@@ -1,11 +1,11 @@
 import {getSpendingKey, getStakingKey} from '@yoroi/cardano-wallet'
 
+import {Buffer} from 'buffer'
+import {decode} from 'cbor2'
 import {
   addressInfoFromAddress,
   publicKeyHashHexFromRawHex,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {Buffer} from 'buffer'
-import {decode} from 'cbor2'
+} from 'cml-mobile-bridge'
 
 /**
  * Extract the raw Ed25519 public key from a COSE key (CBOR format)

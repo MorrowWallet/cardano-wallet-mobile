@@ -31,21 +31,6 @@ rustup target add \
 echo "📋 Rust configuration:"
 rustup show
 
-# Build CML mobile bridge
-echo "🔨 Building CML mobile bridge..."
-cd node_modules/@yoroi-classic/cml-mobile-bridge/rust
-cargo build --release --target aarch64-apple-darwin
-cargo build --release --target aarch64-apple-ios
-cargo build --release --target aarch64-apple-ios-sim
-cargo build --release --target aarch64-linux-android
-cargo build --release --target armv7-linux-androideabi
-cargo build --release --target i686-linux-android
-cargo build --release --target wasm32-unknown-unknown
-cargo build --release --target x86_64-apple-ios
-cargo build --release --target x86_64-linux-android
-
-cd ../../../
-
 # Build MSL mobile bridge
 echo "🔨 Building MSL mobile bridge..."
 cd node_modules/@emurgo/msl-mobile-bridge-jsi/rust

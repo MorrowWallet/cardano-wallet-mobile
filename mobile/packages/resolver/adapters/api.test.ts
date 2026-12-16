@@ -2,7 +2,7 @@ import {Resolver} from '@yoroi/types'
 
 import {resolverApiMaker} from './api'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   resolveCnsAddressRecord: jest.fn(() => ({addressBech32: 'cns-address'})),
 }))
 

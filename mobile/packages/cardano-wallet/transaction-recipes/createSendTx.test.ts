@@ -1,14 +1,14 @@
 import {Balance, Branded, Portfolio, Wallet} from '@yoroi/types'
 
+import BigNumber from 'bignumber.js'
 import {
   type SimplePaymentBuilderArguments,
   buildSimplePaymentTransaction,
-} from '@yoroi-classic/cml-mobile-bridge'
-import BigNumber from 'bignumber.js'
+} from 'cml-mobile-bridge'
 
 import {createSendTx} from './createSendTx'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn(() => ({bech32: 'addr_test_normalized'})),
   addressToHex: jest.fn(() => '01'),
   buildSimplePaymentTransaction: jest.fn(() => ({
@@ -70,9 +70,8 @@ describe('createSendTx CML route', () => {
   })
 
   it('retries send max after CML reports an insufficient UTxO balance', async () => {
-    const {buildSimplePaymentTransaction} = jest.requireMock(
-      '@yoroi-classic/cml-mobile-bridge',
-    )
+    const {buildSimplePaymentTransaction} =
+      jest.requireMock('cml-mobile-bridge')
     const insufficientBalance = () => {
       throw new Error('UTxO Balance Insufficient. Inputs: Value { coin: 0 }')
     }
@@ -126,9 +125,7 @@ describe('createSendTx CML route', () => {
   })
 
   it('raises token output ADA to CML minimum before using the fast path', async () => {
-    const {minimumCoinForAssets} = jest.requireMock(
-      '@yoroi-classic/cml-mobile-bridge',
-    )
+    const {minimumCoinForAssets} = jest.requireMock('cml-mobile-bridge')
     minimumCoinForAssets.mockReturnValue('3000000')
     const changeAddress = Branded.asAddress(
       'addr_test1qrg0x4sx2wfd3l26zqs658u8vyg8qz4dzqw0zke45lpy0vkr3y3kdut55a40jff00qmg74686vz44v6k363md06qkq0qzplc3l',

@@ -1,7 +1,7 @@
 import {
   datumInfoFromOutputCborHex,
   hashPlutusDataCborHex,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import type {Datum, DatumInfo} from './types'
 
