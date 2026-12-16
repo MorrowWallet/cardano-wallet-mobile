@@ -77,34 +77,21 @@ print(closest_path)
     OUTPUT_STRIP_TRAILING_WHITESPACE
 )
 
-# Get CML Bridge path - choose the one closest relative to this CMakeLists.txt location
 execute_process(
-    COMMAND bash -c "npm ls @yoroi-classic/cml-mobile-bridge --parseable | python3 -c \"
-import sys, os
-current_dir = '${CMAKE_CURRENT_LIST_DIR}'
-min_depth = float('inf')
-closest_path = ''
-for line in sys.stdin:
-    path = line.strip()
-    if path:
-        try:
-            rel_path = os.path.relpath(path, current_dir)
-            depth = rel_path.count('../')
-            if depth < min_depth:
-                min_depth = depth
-                closest_path = path
-        except ValueError:
-            pass
-print(closest_path)
-\""
+    COMMAND npm ls cml-mobile-bridge --parseable
     OUTPUT_VARIABLE CML_BRIDGE_PATH
     OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE CML_BRIDGE_RESULT
 )
 
 message(STATUS "NODE_MODULES_DIR: ${NODE_MODULES_DIR}")
 message(STATUS "RN_PATH: ${RN_PATH}")
 message(STATUS "MSL_BRIDGE_PATH: ${MSL_BRIDGE_PATH}")
 message(STATUS "CML_BRIDGE_PATH: ${CML_BRIDGE_PATH}")
+
+if (NOT CML_BRIDGE_RESULT EQUAL 0)
+    message(FATAL_ERROR "Can't resolve the in-tree CML native module. Please run npm install in the root of your project directory")
+endif()
 
 if (NOT EXISTS ${RN_PATH})
     message(FATAL_ERROR "Can't find React Native. Please run npm install in the root of your project directory")
@@ -115,7 +102,7 @@ if (NOT EXISTS ${MSL_BRIDGE_PATH})
 endif()
 
 if (NOT EXISTS "${CML_BRIDGE_PATH}/android/CMakeLists.txt")
-    message(FATAL_ERROR "Can't find @yoroi-classic/cml-mobile-bridge Android CMake project. Please run npm install in the root of your project directory")
+    message(FATAL_ERROR "Can't find the in-tree CML native module at ${CML_BRIDGE_PATH}")
 endif()
 
 set(CPP_DIR ${CMAKE_CURRENT_LIST_DIR}/../../../../../cpp)
@@ -139,7 +126,8 @@ include(${MSL_BRIDGE_PATH}/emurgo-msl-mobile-bridge.cmake)
 
 target_include_directories(cxx_modules_loader PRIVATE
         ${CML_BRIDGE_PATH}/cpp
-        ${CML_BRIDGE_PATH}/android/build/generated/source/codegen/jni)
+        ${CML_BRIDGE_PATH}/android/build/generated/source/codegen/jni
+        ${CML_BRIDGE_PATH}/rust/include)
 
 target_link_libraries(cxx_modules_loader
         jsi

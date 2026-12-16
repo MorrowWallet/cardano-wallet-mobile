@@ -2,7 +2,7 @@
 import {
   addressInfoFromAddress,
   nativeScriptKeyHashesJson,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {UnsignedTransaction} from './types'
 

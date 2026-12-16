@@ -7,7 +7,7 @@ import {Chain, Wallet} from '@yoroi/types'
 import {
   deriveAccountPublicKeyHex,
   walletRootKeyHexFromEntropy,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {initializeWalletFactories} from '../network-manager/get-wallet-factory'
 import {

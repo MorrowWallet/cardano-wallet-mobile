@@ -1,6 +1,6 @@
 import {Balance, Portfolio} from '@yoroi/types'
 
-import {addressToHex} from '@yoroi-classic/cml-mobile-bridge'
+import {addressToHex} from 'cml-mobile-bridge'
 
 import {ModernUtxo} from '../utxo/models'
 

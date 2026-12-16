@@ -1,10 +1,10 @@
-import {catalystPrivateKeyHexFromEntropy} from '@yoroi-classic/cml-mobile-bridge'
 import {mnemonicToEntropy} from 'bip39'
+import {catalystPrivateKeyHexFromEntropy} from 'cml-mobile-bridge'
 
 import {generateAdaMnemonic} from '../mnemonic/mnemonic'
 import {generatePrivateKeyForCatalyst} from './catalystUtils'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   catalystPrivateKeyHexFromEntropy: jest.fn(() => 'a1b2c3'),
 }))
 jest.mock('bip39', () => ({mnemonicToEntropy: jest.fn(() => '001122')}))

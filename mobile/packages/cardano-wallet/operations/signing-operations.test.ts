@@ -1,14 +1,14 @@
 import {
   signWalletTransactionHex,
   signWalletTransactionPathsHex,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {
   signWalletTransaction,
   signWalletTransactionWithPaths,
 } from './signing-operations'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   signWalletTransactionHex: jest.fn(() => '0304'),
   signWalletTransactionPathsHex: jest.fn(() => '0506'),
 }))

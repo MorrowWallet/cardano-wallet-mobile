@@ -6,7 +6,7 @@ import {
   rewardAddressFromAddress,
   signWalletData,
   transactionUnspentOutputHex,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {createCollateralEntry} from '~/features/Settings/ui/screens/ChangeWalletSettingsScreen/ManageCollateralScreen/helpers'
 
@@ -20,7 +20,7 @@ jest.mock('../transaction-recipes', () => ({
   createSendTxFromWallet: jest.fn(),
 }))
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   transactionIdHex: jest.fn(
     () => '1a6205dc7a5a0493ef64487ca7033d12ba8f85a7d4a6e62d3c8eaa570d74eb53',
   ),
@@ -191,7 +191,7 @@ describe('cip30ExtensionMaker', () => {
     const result = cip30.getBalance()
     expect(result).toBe('821a001e8480a0')
     expect(
-      jest.requireMock('@yoroi-classic/cml-mobile-bridge').valueFromAmountsHex,
+      jest.requireMock('cml-mobile-bridge').valueFromAmountsHex,
     ).toHaveBeenCalledWith({
       coin: '2000000',
       assets: [

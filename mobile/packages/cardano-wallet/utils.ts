@@ -9,6 +9,8 @@ import {
 } from '@yoroi/tx'
 import {Balance, BaseAsset, Chain, Portfolio, Wallet} from '@yoroi/types'
 
+import {BigNumber} from 'bignumber.js'
+import {Buffer} from 'buffer'
 import {
   addressToHex as cmlAddressToHex,
   rewardAddressDetailsFromAddress,
@@ -16,9 +18,7 @@ import {
   rewardAddressHexFromAccountPublicKey,
   stakeCredentialHexFromAddress,
   transactionUnspentOutputHex,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {BigNumber} from 'bignumber.js'
-import {Buffer} from 'buffer'
+} from 'cml-mobile-bridge'
 
 import {withMinAmounts} from './getMinAmounts'
 import {YoroiWallet} from './types'

@@ -10,7 +10,7 @@ import {
 } from './multiparty'
 import type {WitnessState} from './multiparty'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn((address: string) => {
     const keyHash = 'ab'.repeat(28)
     const kind =
@@ -55,9 +55,8 @@ describe('multiparty transaction', () => {
   it('includes nested native-script key hashes from the CML parser', async () => {
     const inputKeyHash = 'ab'.repeat(28)
     const scriptKeyHash = 'cd'.repeat(28)
-    const nativeScriptKeyHashesJson = jest.requireMock(
-      '@yoroi-classic/cml-mobile-bridge',
-    ).nativeScriptKeyHashesJson as jest.Mock
+    const nativeScriptKeyHashesJson = jest.requireMock('cml-mobile-bridge')
+      .nativeScriptKeyHashesJson as jest.Mock
     nativeScriptKeyHashesJson.mockReturnValueOnce(
       JSON.stringify([scriptKeyHash, inputKeyHash, scriptKeyHash]),
     )

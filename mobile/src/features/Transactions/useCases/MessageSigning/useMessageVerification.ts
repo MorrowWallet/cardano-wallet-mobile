@@ -1,6 +1,6 @@
-import {verifyEd25519Signature} from '@yoroi-classic/cml-mobile-bridge'
 import {Buffer} from 'buffer'
 import {decode, encode} from 'cbor2'
+import {verifyEd25519Signature} from 'cml-mobile-bridge'
 import * as React from 'react'
 
 import {

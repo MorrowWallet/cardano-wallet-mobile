@@ -4,11 +4,11 @@ import type {StakingInfo} from '@yoroi/staking'
 import {isByronAddress} from '@yoroi/tx'
 import {Balance, Branded, Portfolio, Wallet} from '@yoroi/types'
 
+import {Buffer} from 'buffer'
 import {
   derivePublicKeyFromAccountPathHex,
   publicKeyHashHexFromRawHex,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {Buffer} from 'buffer'
+} from 'cml-mobile-bridge'
 
 import {getStakingKey as getStakingCredentialHash} from '../addressInfo/addressInfo'
 import {getDelegationStatus} from '../delegationUtils'

@@ -1,14 +1,14 @@
 import {getSpendingKey, getStakingKey} from '@yoroi/cardano-wallet'
 
+import {decode} from 'cbor2'
 import {
   addressInfoFromAddress,
   publicKeyHashHexFromRawHex,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {decode} from 'cbor2'
+} from 'cml-mobile-bridge'
 
 import {extractAddressFromSignature, verifyAddressFromPublicKey} from './utils'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn(),
   publicKeyHashHexFromRawHex: jest.fn(() => 'matching-key-hash'),
 }))

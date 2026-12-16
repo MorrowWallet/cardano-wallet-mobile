@@ -1,4 +1,4 @@
-import {scriptHashHexFromCbor} from '@yoroi-classic/cml-mobile-bridge'
+import {scriptHashHexFromCbor} from 'cml-mobile-bridge'
 
 import type {MintingScript} from './types'
 

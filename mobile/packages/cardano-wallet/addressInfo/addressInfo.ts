@@ -1,7 +1,7 @@
 import {Address} from '@yoroi/types'
 
-import {addressInfoFromAddress} from '@yoroi-classic/cml-mobile-bridge'
 import {Buffer} from 'buffer'
+import {addressInfoFromAddress} from 'cml-mobile-bridge'
 
 type ParsedAddress = {
   hex: string

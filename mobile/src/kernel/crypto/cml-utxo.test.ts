@@ -1,8 +1,8 @@
-import {transactionUnspentOutputHex} from '@yoroi-classic/cml-mobile-bridge'
+import {transactionUnspentOutputHex} from 'cml-mobile-bridge'
 
 import {serializeModernUtxoCml} from './cml-utxo'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   transactionUnspentOutputHex: jest.fn(() => 'cml-utxo-cbor'),
 }))
 

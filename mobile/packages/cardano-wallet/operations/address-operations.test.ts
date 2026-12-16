@@ -1,6 +1,6 @@
 import {Address, Wallet} from '@yoroi/types'
 
-import {addressInfoFromAddress} from '@yoroi-classic/cml-mobile-bridge'
+import {addressInfoFromAddress} from 'cml-mobile-bridge'
 
 import {AccountManager, AddressChain} from '../account-manager/account-manager'
 import {

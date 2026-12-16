@@ -1,15 +1,12 @@
 import {Balance, Portfolio} from '@yoroi/types'
 
-import {
-  addressToHex,
-  buildTransactionRecipeCml,
-} from '@yoroi-classic/cml-mobile-bridge'
+import {addressToHex, buildTransactionRecipeCml} from 'cml-mobile-bridge'
 import type {
   CmlTransactionRecipeArguments,
   CmlTransactionRecipeCertificate,
   CmlTransactionRecipeOutput,
   CmlTransactionRecipeUtxo,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {CardanoHaskellConfig} from '../types'
 import {ModernUtxo} from '../utxo/models'

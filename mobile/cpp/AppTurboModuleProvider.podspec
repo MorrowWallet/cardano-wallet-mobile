@@ -6,13 +6,13 @@ folly_compiler_flags = '-DFOLLY_NO_CONFIG -DFOLLY_MOBILE=1 -DFOLLY_USE_LIBCPP=1'
 Pod::Spec.new do |s|
   s.name            = "AppTurboModuleProvider"
   s.version         = package["version"]
-  s.summary         = "AppTurboModuleProvider for Yoroi"
-  s.description     = "AppTurboModuleProvider for Yoroi mobile app"
-  s.homepage        = "https://github.com/Emurgo/yoroi"
+  s.summary         = "AppTurboModuleProvider for MorrowWallet"
+  s.description     = "AppTurboModuleProvider for MorrowWallet mobile app"
+  s.homepage        = "https://github.com/MorrowWallet/cardano-wallet-mobile"
   s.license         = "MIT"
   s.platforms       = { :ios => "11.0" }
-  s.authors         = { "Emurgo" => "info@emurgo.io" }
-  s.source       = { :git => "https://github.com/Emurgo/yoroi", :tag => "#{s.version}" }
+  s.authors         = { "MorrowWallet" => "" }
+  s.source       = { :git => "https://github.com/MorrowWallet/cardano-wallet-mobile", :tag => "#{s.version}" }
   s.source_files    = "**/*.{h,cpp}"
 
   # Use install_modules_dependencies helper to install the dependencies if React Native version >=0.71.0.

@@ -1,9 +1,9 @@
-import {scriptHashHexFromCbor} from '@yoroi-classic/cml-mobile-bridge'
+import {scriptHashHexFromCbor} from 'cml-mobile-bridge'
 
 import {calculatePolicyId, validateMintingScript} from './policies'
 import type {MintingScript} from './types'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   scriptHashHexFromCbor: jest.fn(
     (_scriptType: string, scriptCborHex: string) => {
       if (!/^(?:[0-9a-f]{2})+$/i.test(scriptCborHex)) {

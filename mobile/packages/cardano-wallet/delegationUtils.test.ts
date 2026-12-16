@@ -7,7 +7,7 @@ import {
   normalizeToPoolHash,
 } from './delegationUtils'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn(() => ({
     hex: '00' + 'ab'.repeat(28),
     networkId: 0,

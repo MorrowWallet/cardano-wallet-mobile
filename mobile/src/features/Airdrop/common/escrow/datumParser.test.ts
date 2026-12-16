@@ -1,11 +1,8 @@
-import {
-  escrowDatumInfoJson,
-  updatedEscrowDatumCborHex,
-} from '@yoroi-classic/cml-mobile-bridge'
+import {escrowDatumInfoJson, updatedEscrowDatumCborHex} from 'cml-mobile-bridge'
 
 import {buildUpdatedDatumHex, parseEscrowDatum} from './datumParser'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   escrowDatumInfoJson: jest.fn(),
   updatedEscrowDatumCborHex: jest.fn(),
 }))

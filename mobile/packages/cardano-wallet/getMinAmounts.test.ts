@@ -4,7 +4,7 @@ import {Balance, TokenId} from '@yoroi/types'
 import {getMinAmounts, withMinAmounts, withPrimaryToken} from './getMinAmounts'
 import {mocks as walletMocks} from './mocks/mocks/wallet'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn((address: string) => {
     if (address === 'really-bad-address') throw new Error('invalid address')
     return {bech32: address}
@@ -126,9 +126,7 @@ describe('getMinAmounts()', () => {
       [walletMocks.wallet.portfolioPrimaryTokenInfo.id]: '1301620',
     })
 
-    const {minimumCoinForAssets} = jest.requireMock(
-      '@yoroi-classic/cml-mobile-bridge',
-    )
+    const {minimumCoinForAssets} = jest.requireMock('cml-mobile-bridge')
     expect(minimumCoinForAssets).toHaveBeenLastCalledWith(
       address,
       [

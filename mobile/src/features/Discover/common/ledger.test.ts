@@ -7,12 +7,12 @@ import {
   TxOutputDestinationType,
   TxOutputFormat,
 } from '@cardano-foundation/ledgerjs-hw-app-cardano'
-import {transactionReviewInfoJson} from '@yoroi-classic/cml-mobile-bridge'
 import {decode} from 'cbor2'
+import {transactionReviewInfoJson} from 'cml-mobile-bridge'
 
 import {toLedgerSignRequest} from './ledger'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   transactionReviewInfoJson: jest.fn(),
 }))
 

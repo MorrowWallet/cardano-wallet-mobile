@@ -41,7 +41,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 // The CML bridge is a native TurboModule in production. Most Jest suites run
 // without a React Native bridge; replace its entry point and require an
 // explicit per-test mock if a CML operation is exercised.
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => {
+jest.mock('cml-mobile-bridge', () => {
     const api = [
         'addressInfoFromAddress', 'addressToHex', 'baseAddressBech32FromPublicKeyHashes', 'buildEscrowRedeemTransactionCml',
         'buildSimplePaymentTransaction', 'buildTransactionRecipeCml', 'datumInfoFromOutputCborHex', 'decodePlutusDataCborHex',

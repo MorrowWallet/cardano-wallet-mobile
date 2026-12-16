@@ -1,5 +1,5 @@
 #include "AppTurboModuleProvider.h"
-#include "NativeCmlMobileBridgeModule.h"
+#include "../native/cml/cpp/NativeCmlMobileBridgeModule.h"
 #include "NativeMslMobileBridgeModule.h"
 
 namespace facebook::react {

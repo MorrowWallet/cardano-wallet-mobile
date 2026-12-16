@@ -1,0 +1,57 @@
+{
+  "name": "cml-mobile-bridge",
+  "version": "9.0.1",
+  "private": true,
+  "description": "Private CML-backed native module for the MorrowWallet Cardano mobile app.",
+  "main": "lib/commonjs/cml",
+  "module": "lib/module/cml",
+  "types": "lib/typescript/src/cml.d.ts",
+  "react-native": "src/cml",
+  "source": "src/cml",
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "ios",
+    "cpp",
+    "rust",
+    "*.podspec",
+    "*.cmake",
+    "react-native.config.js",
+    "!ios/build",
+    "!android/build",
+    "!android/gradle",
+    "!android/gradlew",
+    "!android/gradlew.bat",
+    "!android/local.properties",
+    "!rust/target",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__",
+    "!**/.*"
+  ],
+  "scripts": {
+    "test": "jest",
+    "test:ci": "jest --runInBand",
+    "test:rust": "cargo test --locked --manifest-path rust/Cargo.toml",
+    "typecheck": "tsc --noEmit --project tsconfig.build.json",
+    "check:package": "yarn typecheck && bob build",
+    "verify": "yarn test:ci && yarn check:package && yarn test:rust",
+    "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "clean": "del-cli android/build lib"
+  },
+  "keywords": ["cardano", "cml", "react-native", "ios", "android"],
+  "author": "MorrowWallet contributors",
+  "license": "MIT",
+  "licenseFilename": "LICENSE",
+  "readmeFilename": "README.md",
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "codegenConfig": {
+    "name": "RNCmlMobileBridgeSpec",
+    "type": "modules",
+    "jsSrcsDir": "src"
+  }
+}

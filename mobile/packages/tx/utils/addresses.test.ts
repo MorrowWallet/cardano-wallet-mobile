@@ -10,7 +10,7 @@ import {
   validateAndExtractAddressInfo,
 } from './addresses'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn(() => ({
     hex: '00' + 'ab'.repeat(28),
     networkId: 0,
@@ -23,9 +23,7 @@ jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
 describe('address utils', () => {
   describe('normalizeAddressToHex', () => {
     it('uses CML normalized bytes for bech32 and hex input', () => {
-      const {addressInfoFromAddress} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {addressInfoFromAddress} = jest.requireMock('cml-mobile-bridge')
 
       expect(normalizeAddressToHex('addr_test1qpxxxxxx')).toBe(
         '00' + 'ab'.repeat(28),
@@ -34,9 +32,7 @@ describe('address utils', () => {
     })
 
     it('returns undefined when CML rejects the address', () => {
-      const {addressInfoFromAddress} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {addressInfoFromAddress} = jest.requireMock('cml-mobile-bridge')
       addressInfoFromAddress.mockImplementationOnce(() => {
         throw new Error('invalid address')
       })
@@ -46,9 +42,7 @@ describe('address utils', () => {
 
   describe('isByronAddress', () => {
     it('classifies a CML-parsed Byron address from canonical bytes', () => {
-      const {addressInfoFromAddress} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {addressInfoFromAddress} = jest.requireMock('cml-mobile-bridge')
       addressInfoFromAddress.mockImplementationOnce(() => ({
         hex: '82d818' + '00'.repeat(29),
         networkId: 1,
@@ -59,9 +53,7 @@ describe('address utils', () => {
     })
 
     it('rejects invalid prefix lookalikes and malformed strings', () => {
-      const {addressInfoFromAddress} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {addressInfoFromAddress} = jest.requireMock('cml-mobile-bridge')
       addressInfoFromAddress.mockImplementationOnce(() => {
         throw new Error('not a valid address')
       })
@@ -83,9 +75,7 @@ describe('address utils', () => {
     })
 
     it('returns undefined when CML rejects a Shelley address', async () => {
-      const {addressInfoFromAddress} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {addressInfoFromAddress} = jest.requireMock('cml-mobile-bridge')
       addressInfoFromAddress.mockImplementationOnce(() => {
         throw new Error('invalid address')
       })
@@ -118,9 +108,7 @@ describe('address utils', () => {
     })
 
     it('should handle pointer addresses with acceptTypeMismatch', async () => {
-      const {addressInfoFromAddress} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {addressInfoFromAddress} = jest.requireMock('cml-mobile-bridge')
       addressInfoFromAddress.mockImplementationOnce(() => ({
         hex: '40',
         networkId: 0,
@@ -138,9 +126,8 @@ describe('address utils', () => {
     })
 
     it('rejects an unmatched base-address credential when type mismatches are not accepted', async () => {
-      const {stakeCredentialHexFromAddress} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {stakeCredentialHexFromAddress} =
+        jest.requireMock('cml-mobile-bridge')
       stakeCredentialHexFromAddress.mockImplementationOnce(
         () => 'different-credential',
       )
@@ -154,9 +141,7 @@ describe('address utils', () => {
     })
 
     it('rejects a parsed non-base address when type mismatches are not accepted', async () => {
-      const {addressInfoFromAddress} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {addressInfoFromAddress} = jest.requireMock('cml-mobile-bridge')
       addressInfoFromAddress.mockImplementationOnce(() => ({
         hex: '60',
         networkId: 0,
@@ -173,9 +158,7 @@ describe('address utils', () => {
     })
 
     it('should throw error for invalid address', async () => {
-      const {addressInfoFromAddress} = jest.requireMock(
-        '@yoroi-classic/cml-mobile-bridge',
-      )
+      const {addressInfoFromAddress} = jest.requireMock('cml-mobile-bridge')
       addressInfoFromAddress.mockImplementationOnce(() => {
         throw new Error('invalid address')
       })

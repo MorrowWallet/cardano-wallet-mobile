@@ -1,7 +1,4 @@
-import {
-  escrowDatumInfoJson,
-  updatedEscrowDatumCborHex,
-} from '@yoroi-classic/cml-mobile-bridge'
+import {escrowDatumInfoJson, updatedEscrowDatumCborHex} from 'cml-mobile-bridge'
 
 import type {EscrowDatum} from './types'
 

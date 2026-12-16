@@ -1,6 +1,6 @@
-import {catalystPrivateKeyHexFromEntropy} from '@yoroi-classic/cml-mobile-bridge'
 import {mnemonicToEntropy} from 'bip39'
 import {Buffer} from 'buffer'
+import {catalystPrivateKeyHexFromEntropy} from 'cml-mobile-bridge'
 
 import {generateAdaMnemonic} from '../mnemonic/mnemonic'
 

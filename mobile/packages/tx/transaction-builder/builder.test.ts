@@ -10,7 +10,7 @@ import {
   UtxoId,
 } from '@yoroi/types'
 
-import * as cmlMobileBridge from '@yoroi-classic/cml-mobile-bridge'
+import * as cmlMobileBridge from 'cml-mobile-bridge'
 
 import {NoOutputsError} from '../errors'
 import {addMint} from '../minting/mint'
@@ -51,7 +51,7 @@ import type {
   TransactionWithdrawal,
 } from './types'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressToHex: jest.fn(() => `01${'00'.repeat(28)}`),
   buildTransactionRecipeCml: jest.fn(() => ({
     cborHex: '84a0a0f5',

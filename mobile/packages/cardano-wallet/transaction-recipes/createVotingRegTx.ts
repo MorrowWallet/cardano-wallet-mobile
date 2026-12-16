@@ -15,7 +15,7 @@ import {
 } from '@yoroi/tx'
 import {Address, Portfolio, Wallet} from '@yoroi/types'
 
-import {publicKeyHexFromPrivateKeyHex} from '@yoroi-classic/cml-mobile-bridge'
+import {publicKeyHexFromPrivateKeyHex} from 'cml-mobile-bridge'
 
 export type CreateVotingRegTxParams = {
   utxos: ModernUtxo[]

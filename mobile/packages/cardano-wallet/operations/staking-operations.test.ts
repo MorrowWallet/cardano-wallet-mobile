@@ -2,11 +2,11 @@ import {
   addressInfoFromAddress,
   derivePublicKeyFromAccountPathHex,
   publicKeyHashHexFromRawHex,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {getStakingKey} from './staking-operations'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn(),
   derivePublicKeyFromAccountPathHex: jest.fn(() => 'ab'.repeat(32)),
   publicKeyHashHexFromRawHex: jest.fn(() => 'cd'.repeat(28)),

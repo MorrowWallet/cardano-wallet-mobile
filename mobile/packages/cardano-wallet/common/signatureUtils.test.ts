@@ -13,7 +13,7 @@ describe('convertBech32ToHex', () => {
       'addr1qynqc23tpx4dqps6xgqy9s2l3xz5fxu734wwmzj9uddn0h2z6epfcukqmswgwwfruxh7gaddv9x0d5awccwahnhwleqqc4zkh4'
     const expectedHex =
       '01260c2a2b09aad0061a320042c15f8985449b9e8d5ced8a45e35b37dd42d6429c72c0dc1c873923e1afe475ad614cf6d3aec61ddbceeefe40'
-    const {addressToHex} = jest.requireMock('@yoroi-classic/cml-mobile-bridge')
+    const {addressToHex} = jest.requireMock('cml-mobile-bridge')
     addressToHex.mockReturnValueOnce(expectedHex)
 
     expect(convertBech32ToHex(address)).toBe(expectedHex)
@@ -28,7 +28,7 @@ describe('getTransactionSigners', () => {
     const paymentKeyHash = '11'.repeat(28)
     const nativeScriptKeyHash = '33'.repeat(28)
     const stakingKeyHash = '22'.repeat(28)
-    const bridge = jest.requireMock('@yoroi-classic/cml-mobile-bridge')
+    const bridge = jest.requireMock('cml-mobile-bridge')
     bridge.transactionSigningRequirementsJson.mockReturnValueOnce(
       JSON.stringify({
         inputs: [],
@@ -76,7 +76,7 @@ describe('getTransactionSigners', () => {
     const paymentKeyHash = '11'.repeat(28)
     const foreignNativeKeyHash = '33'.repeat(28)
     const stakingKeyHash = '22'.repeat(28)
-    const bridge = jest.requireMock('@yoroi-classic/cml-mobile-bridge')
+    const bridge = jest.requireMock('cml-mobile-bridge')
     bridge.transactionSigningRequirementsJson.mockReturnValueOnce(
       JSON.stringify({
         inputs: [],

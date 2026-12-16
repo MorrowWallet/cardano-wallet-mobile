@@ -5,8 +5,8 @@ import {TransactionOutput} from '@yoroi/tx'
 import type {TransactionMetadata} from '@yoroi/types'
 import {Branded, KeyHash, Network, Wallet} from '@yoroi/types'
 
-import {derivePublicKeyFromAccountPathHex} from '@yoroi-classic/cml-mobile-bridge'
 import {BigNumber} from 'bignumber.js'
+import {derivePublicKeyFromAccountPathHex} from 'cml-mobile-bridge'
 
 import * as legacyApi from '../api/api'
 import type {YoroiWallet} from '../types'
