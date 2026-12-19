@@ -64,7 +64,7 @@
     "@react-native/eslint-config": "0.79.2",
     "@react-native/metro-config": "0.79.2",
     "@react-native/typescript-config": "0.79.2",
-    "@release-it/conventional-changelog": "10.0.1",
+    "@release-it/conventional-changelog": "12.0.2",
     "@testing-library/jest-dom": "6.4.2",
     "@testing-library/react": "16.3.0",
     "@testing-library/react-native": "13.2.0",
@@ -82,7 +82,7 @@
     "@yoroi/api": "file:../api",
     "axios-mock-adapter": "1.22.0",
     "babel-jest": "29.7.0",
-    "commitlint": "17.0.2",
+    "commitlint": "21.3.0",
     "del-cli": "6.0.0",
     "dependency-cruiser": "16.10.2",
     "eslint": "8.57.0",
@@ -96,7 +96,7 @@
     "prettier": "3.5.3",
     "react-native-builder-bob": "0.40.11",
     "react-test-renderer": "19.0.0",
-    "release-it": "19.0.2",
+    "release-it": "21.3.0",
     "typescript": "5.8.3"
   },
   "peerDependencies": {
