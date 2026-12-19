@@ -82,7 +82,10 @@ pub unsafe extern "C" fn cml_bridge_derive_escrow_address(
 
 #[cfg(test)]
 mod tests {
-  use super::{cml_bridge_escrow_datum_info_json, cml_bridge_updated_escrow_datum_cbor_hex};
+  use super::{
+    cml_bridge_derive_escrow_address, cml_bridge_escrow_datum_info_json,
+    cml_bridge_updated_escrow_datum_cbor_hex,
+  };
   use crate::c_bridge::bridge_tools::string::cml_bridge_charptr_free;
   use std::ffi::CString;
 
@@ -96,6 +99,34 @@ mod tests {
       assert!(result.is_null());
       assert!(!error.is_null());
       unsafe { cml_bridge_charptr_free(&mut error) };
+    }
+  }
+
+  #[test]
+  fn derive_escrow_address_export_validates_camel_case_arguments_and_network() {
+    let eligible_address = "addr_test1vqhchrw4umcrf90ew5ep85zefj9724c5jcfg6kp667qau7qq338n3";
+    let script_hash = "5986bfcc0cbfc60dec8df87715cc95d03817aac386b0e9d33da03b39";
+    for (network_id, succeeds) in [(0, true), (16, false)] {
+      let input = CString::new(format!(
+        r#"{{"eligibleAddress":"{eligible_address}","scriptHashHex":"{script_hash}","networkId":{network_id}}}"#
+      )).unwrap();
+      let mut result = std::ptr::null();
+      let mut error = std::ptr::null();
+      let actual = unsafe {
+        cml_bridge_derive_escrow_address(input.as_ptr(), &mut result, &mut error)
+      };
+      assert_eq!(actual, succeeds);
+      if succeeds {
+        let value = unsafe { std::ffi::CStr::from_ptr(result) }.to_str().unwrap();
+        assert!(value.starts_with("addr_test1"));
+      } else {
+        let message = unsafe { std::ffi::CStr::from_ptr(error) }.to_str().unwrap();
+        assert!(message.contains("0..=15"), "{}", message);
+      }
+      unsafe {
+        cml_bridge_charptr_free(&mut result);
+        cml_bridge_charptr_free(&mut error);
+      }
     }
   }
 }

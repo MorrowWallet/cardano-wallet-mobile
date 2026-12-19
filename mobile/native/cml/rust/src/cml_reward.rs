@@ -8,6 +8,7 @@ use serde::Deserialize;
 /// Derive a reward address from a base address, preserving the stake credential
 /// while using the caller-selected network ID.
 pub fn reward_address_from_address(address: &str, network: u8) -> Result<String, String> {
+  validate_network_id(network)?;
   let parsed = if is_hex_address(address) {
     Address::from_hex(address).map_err(|err| err.to_string())
   } else {
@@ -101,6 +102,7 @@ pub fn reward_address_details_json(address: &str) -> Result<String, String> {
 pub fn reward_address_hex_from_account_public_key(
   account_public_key_hex: &str, network: u8, role: u32, index: u32,
 ) -> Result<String, String> {
+  validate_network_id(network)?;
   let account_public_key =
     Bip32PublicKey::from_raw_hex(account_public_key_hex).map_err(|err| err.to_string())?;
   let staking_public_key = account_public_key
@@ -126,6 +128,7 @@ pub fn base_address_bech32_from_public_key_hashes(args_json: &str) -> Result<Str
   use cml_crypto::Ed25519KeyHash;
   let args: PublicKeyHashesAddressArgs = serde_json::from_str(args_json)
     .map_err(|err| format!("invalid base address arguments: {err}"))?;
+  validate_network_id(args.network_id)?;
   let payment = Ed25519KeyHash::from_raw_bytes(
     &hex::decode(args.payment_key_hash_hex)
       .map_err(|err| format!("invalid payment key hash: {err}"))?,
@@ -158,12 +161,21 @@ pub fn reward_address_hex_from_public_key_hash(args_json: &str) -> Result<String
   use cml_crypto::Ed25519KeyHash;
   let args: RewardAddressFromHashArgs = serde_json::from_str(args_json)
     .map_err(|err| format!("invalid reward address arguments: {err}"))?;
+  validate_network_id(args.network_id)?;
   let stake = Ed25519KeyHash::from_raw_bytes(
     &hex::decode(args.stake_key_hash_hex)
       .map_err(|err| format!("invalid stake key hash: {err}"))?,
   )
   .map_err(|err| err.to_string())?;
   Ok(RewardAddress::new(args.network_id, Credential::new_pub_key(stake)).to_address().to_hex())
+}
+
+fn validate_network_id(network: u8) -> Result<(), String> {
+  if network > 15 {
+    Err("network ID must be 0..=15".to_owned())
+  } else {
+    Ok(())
+  }
 }
 
 #[derive(Deserialize)]

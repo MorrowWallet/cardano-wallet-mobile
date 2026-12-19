@@ -5,7 +5,6 @@ use cml_chain::{
   plutus::PlutusData,
   serialization::{Deserialize, Serialize},
 };
-use cml_crypto::RawBytesEncoding;
 
 /// Hash serialized Plutus data with CML, accepting serialized CBOR hex.
 pub fn hash_plutus_data_cbor_hex(cbor_hex: &str) -> Result<String, String> {
@@ -57,8 +56,13 @@ pub fn datum_info_from_output_cbor_hex(output_cbor_hex: &str) -> Result<String, 
 fn datum_info_from_output_cbor_hex_inner(output_cbor_hex: &str) -> Result<String, String> {
   let bytes =
     hex::decode(output_cbor_hex).map_err(|err| format!("invalid transaction output hex: {err}"))?;
-  let output = TransactionOutput::from_cbor_bytes(&bytes)
+  use std::io::Cursor;
+  let mut decoder = cbor_event::de::Deserializer::from(Cursor::new(bytes.as_slice()));
+  let output = TransactionOutput::deserialize(&mut decoder)
     .map_err(|err| format!("invalid transaction output CBOR: {err}"))?;
+  if decoder.as_ref().position() != bytes.len() as u64 {
+    return Err("invalid transaction output CBOR: trailing bytes".to_owned());
+  }
   let datum = match output {
     TransactionOutput::AlonzoFormatTxOut(output) => output.datum_hash.map(|hash| {
       serde_json::json!({"type":"hash", "hash": hash.to_hex()})

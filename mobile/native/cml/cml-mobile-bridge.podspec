@@ -12,7 +12,7 @@ Pod::Spec.new do |s|
   s.authors = package["author"]
   s.platforms = { :ios => "15.1" }
   s.source = { :git => "https://github.com/MorrowWallet/cardano-wallet-mobile", :tag => "#{s.version}" }
-  s.source_files = "ios/**/*.{h,m,mm}", "cpp/NativeCmlMobileBridgeModule.{h,cpp}"
+  s.source_files = "ios/**/*.{h,m,mm}", "cpp/NativeCmlMobileBridgeModule.{h,cpp}", "cpp/cml_mobile_bridge_ffi_contract.cpp"
   s.requires_arc = true
   s.module_name = "CmlMobileBridge"
   s.script_phase = {

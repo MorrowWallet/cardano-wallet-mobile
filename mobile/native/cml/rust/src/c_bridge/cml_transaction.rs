@@ -621,7 +621,7 @@ mod tests {
     let mut result = std::ptr::null();
     let mut error = std::ptr::null();
     assert!(!export(input, &mut result, &mut error));
-    assert!(error.is_null(), "expected the input to exercise the panic guard");
+    assert!(error.is_null(), "the panic guard leaves errors empty");
     unsafe {
       cml_bridge_charptr_free(&mut result);
       cml_bridge_charptr_free(&mut error);

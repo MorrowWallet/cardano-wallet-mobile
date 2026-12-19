@@ -88,11 +88,15 @@ fn escrow_datum_info_json_inner(cbor_hex: &str) -> Result<String, String> {
         if just_fields.len() != 1 {
           return Err("Invalid escrow datum: staking credential option field count".to_owned());
         }
-        let hash_fields = constr_fields(&just_fields[0], 0, "staking hash")?;
-        if hash_fields.len() != 1 {
+        let staking_credential_fields = constr_fields(&just_fields[0], 0, "staking credential")?;
+        if staking_credential_fields.len() != 1 {
+          return Err("Invalid escrow datum: staking credential field count".to_owned());
+        }
+        let credential_fields = constr_fields(&staking_credential_fields[0], 0, "staking hash")?;
+        if credential_fields.len() != 1 {
           return Err("Invalid escrow datum: staking hash field count".to_owned());
         }
-        Some(bytes_field(&hash_fields[0], "staking cred bytes")?)
+        Some(bytes_field(&credential_fields[0], "staking cred bytes")?)
       }
     }
   };
@@ -189,7 +193,7 @@ mod tests {
     let payment_hash = vec![0; 28];
     let stake_hash = vec![0x11; 28];
     let stake = if has_stake {
-      constr(0, vec![constr(0, vec![PlutusData::new_bytes(stake_hash)])])
+      constr(0, vec![constr(0, vec![constr(0, vec![PlutusData::new_bytes(stake_hash)])])])
     } else {
       constr(1, vec![])
     };

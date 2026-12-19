@@ -91,7 +91,8 @@ mod tests {
       args[field] = serde_json::json!(value);
       assert!(
         transaction_unspent_output_hex(&args.to_string()).is_err(),
-        "invalid {field} was accepted",
+        "invalid {} was accepted",
+        field,
       );
     }
   }

@@ -1,6 +1,4 @@
-pub mod bridge_tools {
-  pub mod string;
-}
+pub mod bridge_tools;
 pub mod cml_datum;
 pub mod cml_escrow;
 pub mod cml_key;
@@ -14,5 +12,3 @@ pub mod cml_signature;
 pub mod cml_transaction;
 pub mod cml_utxo;
 pub mod cml_value;
-
-pub use bridge_tools::string::*;

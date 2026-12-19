@@ -1,5 +1,6 @@
 use super::bridge_tools::string::{read_input, set_message, CharPtr};
 use crate::cml_utxo::transaction_unspent_output_hex;
+use crate::panic::handle_exception_result;
 
 #[no_mangle]
 pub unsafe extern "C" fn cml_bridge_transaction_unspent_output_hex(
@@ -10,7 +11,7 @@ pub unsafe extern "C" fn cml_bridge_transaction_unspent_output_hex(
   let Some(json) = read_input(args_json, error, "transaction unspent output arguments") else {
     return false;
   };
-  match transaction_unspent_output_hex(json) {
+  match handle_exception_result(|| transaction_unspent_output_hex(json)) {
     Ok(value) => {
       set_message(result, value)
     }

@@ -6,6 +6,11 @@ node_modules/
 # local build
 ios/
 android/
+# The in-tree CML package contains checked-in native build configuration.
+!native/
+!native/cml/
+!native/cml/ios/
+!native/cml/android/
 *.aab
 
 # VSCode

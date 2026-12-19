@@ -117,13 +117,35 @@ patch_bridge_ndk_version() {
 
 patch_bridge_ndk_version "${MSL_BRIDGE_GRADLE_PROPS}" "MslMobileBridge"
 
-# Prebuild Rust JNI libraries for the native modules (all configured ABIs)
+# Build CML directly; it is an in-tree private module, not an autolinked Gradle
+# project. Keep the output layout used by android/CMakeLists.txt.
+RUST_TARGETS=(
+  aarch64-linux-android
+  armv7-linux-androideabi
+  i686-linux-android
+  x86_64-linux-android
+)
+RUST_ABIS=(arm64-v8a armeabi-v7a x86 x86_64)
+for rust_target in "${RUST_TARGETS[@]}"; do
+  rustup target add "${rust_target}"
+done
+
+for index in "${!RUST_TARGETS[@]}"; do
+  rust_target="${RUST_TARGETS[$index]}"
+  abi="${RUST_ABIS[$index]}"
+  CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="${ANDROID_NDK_ROOT}/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang" \
+  CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="${ANDROID_NDK_ROOT}/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi24-clang" \
+  CARGO_TARGET_I686_LINUX_ANDROID_LINKER="${ANDROID_NDK_ROOT}/toolchains/llvm/prebuilt/linux-x86_64/bin/i686-linux-android24-clang" \
+  CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="${ANDROID_NDK_ROOT}/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang" \
+    cargo build --manifest-path native/cml/rust/Cargo.toml --release --target "${rust_target}"
+  output_dir="${PROJECT_ROOT}/native/cml/android/build/rustJniLibs/android/${abi}"
+  mkdir -p "${output_dir}"
+  cp "${PROJECT_ROOT}/native/cml/rust/target/${rust_target}/release/libreact_native_haskell_shelley.so" "${output_dir}/"
+done
+
+# Build the separate MSL module with its Gradle cargo tasks.
 cd android
 ./gradlew \
-  :cml-mobile-bridge:cargoBuildArm \
-  :cml-mobile-bridge:cargoBuildArm64 \
-  :cml-mobile-bridge:cargoBuildX86 \
-  :cml-mobile-bridge:cargoBuildX86_64 \
   :emurgo_msl-mobile-bridge-jsi:cargoBuildArm \
   :emurgo_msl-mobile-bridge-jsi:cargoBuildArm64 \
   :emurgo_msl-mobile-bridge-jsi:cargoBuildX86 \

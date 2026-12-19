@@ -717,15 +717,13 @@ pub fn build_simple_payment_transaction_hex(args: &str) -> Result<String, String
   use cml_chain::{
     assets::Value,
     builders::{
-      certificate_builder::SingleCertificateBuilder,
       input_builder::SingleInputBuilder,
       mint_builder::SingleMintBuilder,
       output_builder::TransactionOutputBuilder,
       tx_builder::{ChangeSelectionAlgo, TransactionBuilder, TransactionBuilderConfigBuilder},
       witness_builder::NativeScriptWitnessInfo,
     },
-    certs::{Certificate, StakeCredential},
-    crypto::{Ed25519KeyHash, TransactionHash},
+    crypto::TransactionHash,
     fees::LinearFee,
     plutus::ExUnitPrices,
     serialization::{Deserialize, Serialize},
@@ -1295,7 +1293,7 @@ fn build_plutus_mint_only_recipe(args: TransactionRecipeArgs) -> Result<String, 
     crypto::TransactionHash,
     fees::LinearFee,
     plutus::{
-      CostModels, ExUnitPrices, ExUnits, Language, PlutusData, PlutusScript, RedeemerKey,
+      ExUnitPrices, ExUnits, Language, PlutusData, PlutusScript, RedeemerKey,
       RedeemerTag, RedeemerVal, Redeemers,
     },
     transaction::{ConwayFormatTxOut, DatumOption, TransactionInput, TransactionOutput},
@@ -5289,7 +5287,7 @@ mod tests {
 
   #[test]
   fn escrow_plutus_reference_recipe_matches_csl_body_witnesses_fee_and_change() {
-    use cml_chain::serialization::{Deserialize, Serialize};
+    use cml_chain::serialization::Deserialize;
     use cml_chain::transaction::Transaction;
     use cml_chain::{plutus::PlutusV3Script, Script};
     use cml_crypto::RawBytesEncoding;
@@ -5473,7 +5471,7 @@ mod tests {
 
   #[test]
   fn escrow_plutus_explicit_datum_matches_csl_transaction_cbor() {
-    use cml_chain::serialization::{Deserialize, Serialize};
+    use cml_chain::serialization::Deserialize;
     use cml_chain::transaction::Transaction;
     use cml_chain::Script;
     use cml_crypto::RawBytesEncoding;
