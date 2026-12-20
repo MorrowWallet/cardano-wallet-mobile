@@ -17,7 +17,7 @@ const encodeBridgeAssets = (
         .join('~'),
     )
     .join('^');
-const nativeCmlBridge: CmlBridgeExports = CmlMobileBridge.getConstants() as unknown as CmlBridgeExports;
+const nativeCmlBridge: CmlBridgeExports = CmlMobileBridge.install() as unknown as CmlBridgeExports;
 
 /** Extract the canonical serialized stake credential from a base address using CML. */
 export const stakeCredentialHexFromAddress = (address: string): string => {

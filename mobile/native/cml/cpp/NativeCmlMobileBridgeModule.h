@@ -17,7 +17,7 @@ class JSI_EXPORT NativeCmlMobileBridgeModule
 public:
   explicit NativeCmlMobileBridgeModule(std::shared_ptr<facebook::react::CallInvoker> jsInvoker);
 
-  facebook::jsi::Object getConstants(facebook::jsi::Runtime& rt);
+  facebook::jsi::Object install(facebook::jsi::Runtime& rt);
 };
 
 } // namespace cmlmobilebridge
