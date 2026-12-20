@@ -49,12 +49,10 @@ for CURRENT_ARCH in $ARCH_LIST; do
     build_args=(--manifest-path "${ROOT_DIR}/Cargo.toml" --target "${rust_target}")
     if [[ "$CONFIGURATION" == "Release" ]]; then
     	rust_config="release"
-      cmd="cargo build --release ${build_args[@]}"
-      bash -l -c "${cmd}"
+      bash -l -c 'cargo build --release "$@"' _ "${build_args[@]}"
     elif [[ "$CONFIGURATION" == "Debug" ]]; then
     	rust_config="debug"
-      cmd="cargo build ${build_args[@]}"
-      bash -l -c "${cmd}"
+      bash -l -c 'cargo build "$@"' _ "${build_args[@]}"
     else
         echo "error: Unexpected build configuration: $CONFIGURATION"
     fi

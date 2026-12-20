@@ -261,6 +261,9 @@ mod tests {
   fn derives_expected_reward_address_from_bech32_or_hex() {
     assert_eq!(reward_address_from_address(BASE_BECH32, 0).unwrap(), REWARD_TESTNET);
     assert_eq!(reward_address_from_address(BASE_HEX, 0).unwrap(), REWARD_TESTNET);
+    assert!(reward_address_from_address(BASE_BECH32, 16)
+      .unwrap_err()
+      .contains("network ID must be 0..=15"));
   }
 
   #[test]

@@ -1,4 +1,4 @@
-#include "AppTurboModuleProvider.h"
+#include <ReactCommon/CxxTurboModuleUtils.h>
 #include "../cpp/NativeCmlMobileBridgeModule.h"
 
 @interface CmlMobileBridgeOnLoad : NSObject

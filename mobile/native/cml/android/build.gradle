@@ -1,12 +1,8 @@
-def DEFAULT_COMPILE_SDK_VERSION = 30
+def DEFAULT_COMPILE_SDK_VERSION = 31
 def DEFAULT_BUILD_TOOLS_VERSION = '30.0.3'
 def DEFAULT_MIN_SDK_VERSION = 21
 def DEFAULT_TARGET_SDK_VERSION = 31
 def DEFAULT_NDK_API_LEVEL = 24
-
-def safeExtGet(prop, fallback) {
-    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
-}
 
 apply plugin: 'com.android.library'
 apply plugin: 'maven-publish'
@@ -34,8 +30,9 @@ def getExtOrDefault(name) {
   return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties["CmlMobileBridge_" + name]
 }
 
-def getExtOrIntegerDefault(name) {
-  return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties["CmlMobileBridge_" + name]).toInteger()
+def getExtOrIntegerDefault(name, fallback) {
+  def value = rootProject.ext.has(name) ? rootProject.ext.get(name) : project.findProperty("CmlMobileBridge_" + name)
+  return value == null ? fallback : value.toInteger()
 }
 
 def supportsNamespace() {
@@ -58,16 +55,16 @@ android {
     }
   }
 
-  compileSdkVersion safeExtGet('compileSdkVersion', DEFAULT_COMPILE_SDK_VERSION)
-  buildToolsVersion safeExtGet('buildToolsVersion', DEFAULT_BUILD_TOOLS_VERSION)
+  compileSdkVersion getExtOrIntegerDefault('compileSdkVersion', DEFAULT_COMPILE_SDK_VERSION)
+  buildToolsVersion getExtOrDefault('buildToolsVersion') ?: DEFAULT_BUILD_TOOLS_VERSION
 
   buildFeatures {
     prefab=true
   }
 
   defaultConfig {
-    minSdkVersion safeExtGet('minSdkVersion', DEFAULT_MIN_SDK_VERSION)
-    targetSdkVersion safeExtGet('targetSdkVersion', DEFAULT_TARGET_SDK_VERSION)
+    minSdkVersion getExtOrIntegerDefault('minSdkVersion', DEFAULT_MIN_SDK_VERSION)
+    targetSdkVersion getExtOrIntegerDefault('targetSdkVersion', DEFAULT_TARGET_SDK_VERSION)
     buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
   }
 

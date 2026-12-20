@@ -1,4 +1,5 @@
 const { withPodfile, withAppBuildGradle, withDangerousMod } = require('expo/config-plugins');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -185,6 +186,19 @@ function withAppTurboModuleProvider(config) {
       if (fs.existsSync(sourceDir)) {
         copyDir(sourceDir, targetDir);
       }
+
+      const ndkPath = findLatestNDK();
+      if (!ndkPath) {
+        throw new Error('Android NDK is required to build the in-tree CML Rust library.');
+      }
+      execFileSync('bash', [path.join(__dirname, '../scripts/build-cml-android.sh')], {
+        cwd: config.modRequest.projectRoot,
+        stdio: 'inherit',
+        env: {
+          ...process.env,
+          ANDROID_NDK_ROOT: process.env.ANDROID_NDK_ROOT || ndkPath,
+        },
+      });
 
       return config;
     },
