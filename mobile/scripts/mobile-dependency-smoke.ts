@@ -23,7 +23,6 @@ const additionalSmokeInputs = ['packages/cardano-wallet/mocks/mocks/wallet.ts']
 
 const pinnedDependencySmokeInputs = [
   '@cardano-foundation/ledgerjs-hw-app-cardano',
-  '@yoroi-classic/cml-mobile-bridge',
   '@ledgerhq/hw-transport-web-ble',
   '@ledgerhq/hw-transport-webhid',
   '@ledgerhq/react-native-hid',
@@ -228,34 +227,10 @@ function validatePinnedDependencyLock() {
       )
     }
 
-    if (
-      dependencyName !== '@yoroi-classic/cml-mobile-bridge' &&
-      resolvedVersion !== packageJsonVersion
-    ) {
+    if (resolvedVersion !== packageJsonVersion) {
       failures.push(
         `${dependencyName} package-lock resolved version ${resolvedVersion ?? '<missing>'} does not match package.json ${packageJsonVersion}`,
       )
-    }
-    if (
-      dependencyName === '@yoroi-classic/cml-mobile-bridge' &&
-      !resolvedPackage
-    ) {
-      failures.push(`${dependencyName} has no package-lock entry`)
-    }
-
-    if (dependencyName === '@yoroi-classic/cml-mobile-bridge') {
-      const expectedCommit = packageJsonVersion.split('#')[1]
-
-      if (
-        typeof expectedCommit !== 'string' ||
-        !bunLockSource.includes(
-          `${dependencyName}@github:yoroi-classic/csl-mobile-bridge#${expectedCommit.slice(0, 7)}`,
-        )
-      ) {
-        failures.push(
-          `${dependencyName} bun.lock resolution does not match package.json ${packageJsonVersion}`,
-        )
-      }
     }
   }
 

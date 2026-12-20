@@ -2,7 +2,7 @@ import {cardanoConfig, derivationConfig} from '@yoroi/blockchains'
 import {getLogger, throwLoggedError} from '@yoroi/logger'
 import {Address, App, Branded, Wallet} from '@yoroi/types'
 
-import {addressInfoFromAddress} from '@yoroi-classic/cml-mobile-bridge'
+import {addressInfoFromAddress} from 'cml-mobile-bridge'
 
 import {AccountManager} from '../account-manager/account-manager'
 import type {ReadOnlyAccountManager} from '../account-manager/read-only-account-manager'

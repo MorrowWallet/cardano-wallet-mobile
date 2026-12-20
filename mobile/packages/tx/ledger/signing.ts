@@ -5,7 +5,7 @@ import {
   SignTransactionResponse,
   SignedTransactionData,
 } from '@cardano-foundation/ledgerjs-hw-app-cardano'
-import {applyLedgerWitnessesToTransactionHex} from '@yoroi-classic/cml-mobile-bridge'
+import {applyLedgerWitnessesToTransactionHex} from 'cml-mobile-bridge'
 
 import {Addressing} from '../types'
 

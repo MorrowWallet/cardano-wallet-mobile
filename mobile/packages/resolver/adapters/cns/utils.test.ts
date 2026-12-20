@@ -1,4 +1,4 @@
-import {resolveCnsAddressRecord} from '@yoroi-classic/cml-mobile-bridge'
+import {resolveCnsAddressRecord} from 'cml-mobile-bridge'
 
 import {cnsCardanoApiMock} from './cardano-api-maker.mocks'
 import {AssocMap, BuiltinByteString, CNSUserRecord} from './types'
@@ -11,7 +11,7 @@ import {
   validateVirtualSubdomainEnabled,
 } from './utils'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   resolveCnsAddressRecord: jest.fn(({plutusAddressJson, networkId}) => {
     const address = JSON.parse(plutusAddressJson)
     const script = address.fields[0].constructor === 1

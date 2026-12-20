@@ -17,7 +17,7 @@ import {
   icarusAddressBase58FromAccountPublicKeyHex,
   publicKeyHashHexFromRawHex,
   rewardAddressHexFromAccountPublicKey,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 import _ from 'lodash'
 import {lruMemoize} from 'reselect'
 

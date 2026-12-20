@@ -6,7 +6,7 @@ import {Balance, Branded, Wallet} from '@yoroi/types'
 import {
   addressToHex,
   transactionSigningRequirementsJson,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 import {uniqWith} from 'lodash'
 
 import {getSpendingKey} from '../addressInfo/addressInfo'

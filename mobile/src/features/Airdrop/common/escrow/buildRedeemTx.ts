@@ -3,7 +3,7 @@ import type {CardanoHaskellConfig} from '@yoroi/tx'
 import type {ModernUtxo} from '@yoroi/tx'
 import type {Balance, Portfolio} from '@yoroi/types'
 
-import {buildEscrowRedeemTransactionCml} from '@yoroi-classic/cml-mobile-bridge'
+import {buildEscrowRedeemTransactionCml} from 'cml-mobile-bridge'
 
 import {logger} from '~/kernel/logger/logger'
 

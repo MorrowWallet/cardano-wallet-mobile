@@ -9,10 +9,7 @@ import {
 } from '@yoroi/tx'
 import {NotEnoughMoneyToSendError, Portfolio} from '@yoroi/types'
 
-import {
-  addressToHex,
-  buildSimplePaymentTransaction,
-} from '@yoroi-classic/cml-mobile-bridge'
+import {addressToHex, buildSimplePaymentTransaction} from 'cml-mobile-bridge'
 
 import {minimumAdaForAssetsCml} from '../cml/minimumAda'
 

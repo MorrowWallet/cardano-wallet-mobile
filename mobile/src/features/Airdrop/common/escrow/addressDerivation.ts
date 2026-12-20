@@ -1,4 +1,4 @@
-import {deriveEscrowAddress as deriveEscrowAddressCml} from '@yoroi-classic/cml-mobile-bridge'
+import {deriveEscrowAddress as deriveEscrowAddressCml} from 'cml-mobile-bridge'
 
 import {ESCROW_SCRIPT_HASH} from './constants'
 

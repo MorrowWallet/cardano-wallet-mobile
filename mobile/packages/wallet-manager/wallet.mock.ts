@@ -27,7 +27,7 @@ import {
 import {
   derivePublicKeyFromAccountPathHex,
   publicKeyHashHexFromRawHex,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 import {noop} from 'lodash'
 import {Observable, Subscription} from 'rxjs'
 

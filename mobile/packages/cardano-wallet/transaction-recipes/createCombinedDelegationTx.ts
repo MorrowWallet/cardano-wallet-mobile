@@ -17,8 +17,8 @@ import {
 } from '@yoroi/tx'
 import {Address, Branded, KeyHash, Portfolio, Wallet} from '@yoroi/types'
 
-import {normalizePoolIdentifier} from '@yoroi-classic/cml-mobile-bridge'
 import BigNumber from 'bignumber.js'
+import {normalizePoolIdentifier} from 'cml-mobile-bridge'
 
 export type CreateCombinedDelegationTxParams = {
   utxos: ModernUtxo[]

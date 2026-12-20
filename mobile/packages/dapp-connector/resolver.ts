@@ -3,8 +3,8 @@ import {createTypeGuardFromSchema, isKeyOf, isRecord} from '@yoroi/common'
 import {getLogger} from '@yoroi/logger'
 import {Chain} from '@yoroi/types'
 
-import {valueFromHexInfoJson} from '@yoroi-classic/cml-mobile-bridge'
 import BigNumber from 'bignumber.js'
+import {valueFromHexInfoJson} from 'cml-mobile-bridge'
 import {z} from 'zod'
 
 import {Storage} from './adapters/async-storage'

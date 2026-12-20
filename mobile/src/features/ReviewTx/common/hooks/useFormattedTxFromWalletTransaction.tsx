@@ -8,7 +8,7 @@ import {Branded, Portfolio} from '@yoroi/types'
 import {BaseAsset, WalletTransaction} from '@yoroi/types'
 import {useSelectedWallet} from '@yoroi/wallet-manager'
 
-import {addressInfoFromAddress} from '@yoroi-classic/cml-mobile-bridge'
+import {addressInfoFromAddress} from 'cml-mobile-bridge'
 import * as React from 'react'
 
 import {usePortfolioTokenInfos} from '~/features/Portfolio/common/hooks/usePortfolioTokenInfos'

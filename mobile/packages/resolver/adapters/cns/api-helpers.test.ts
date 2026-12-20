@@ -9,7 +9,7 @@ import {
 } from './api-helpers'
 import {cnsCardanoApiMock} from './cardano-api-maker.mocks'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   resolveCnsAddressRecord: jest.fn(() => ({
     paymentCredentialKind: 'key',
     paymentCredentialHashHex:

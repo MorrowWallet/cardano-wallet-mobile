@@ -1,8 +1,8 @@
-import {applyLedgerWitnessesToTransactionHex} from '@yoroi-classic/cml-mobile-bridge'
+import {applyLedgerWitnessesToTransactionHex} from 'cml-mobile-bridge'
 
 import {buildLedgerSignedTx, createSignedLedgerTxFromCbor} from './signing'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   applyLedgerWitnessesToTransactionHex: jest.fn(() => '84a0a0f5'),
 }))
 

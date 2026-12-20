@@ -1,4 +1,4 @@
-import {normalizePoolIdentifier} from '@yoroi-classic/cml-mobile-bridge'
+import {normalizePoolIdentifier} from 'cml-mobile-bridge'
 
 import {
   DEFAULT_SATURATION_THRESHOLD,
@@ -8,7 +8,7 @@ import {
   normalisePoolIdentifierOrKey,
 } from './pool-info-api'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   normalizePoolIdentifier: jest.fn((poolIdOrHash: string) => {
     const knownHash = '0ef7aa564933ce75b695cdad66be4a39b43a22726de7c58908e0e033'
     if (!poolIdOrHash.match(/^(pool1|[0-9a-f]{56})/i)) {

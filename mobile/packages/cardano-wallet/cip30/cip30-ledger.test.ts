@@ -2,12 +2,12 @@ import {MessageAddressFieldType} from '@cardano-foundation/ledgerjs-hw-app-carda
 import {
   addressInfoFromAddress,
   rewardAddressFromAddress,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {signMessageWithLedger} from '../hw/hw'
 import {cip30LedgerExtensionMaker} from './cip30-ledger'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn(() => ({
     hex: '60aa',
     bech32: 'addr_test1canonical',

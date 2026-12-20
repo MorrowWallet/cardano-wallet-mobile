@@ -2,11 +2,11 @@ import {cardanoConfig} from '@yoroi/blockchains'
 import type {UnsignedTransaction} from '@yoroi/tx'
 import {Wallet} from '@yoroi/types'
 
+import {Buffer} from 'buffer'
 import {
   signWalletTransactionHex,
   signWalletTransactionPathsHex,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {Buffer} from 'buffer'
+} from 'cml-mobile-bridge'
 
 /**
  * Sign a transaction with a decrypted master key

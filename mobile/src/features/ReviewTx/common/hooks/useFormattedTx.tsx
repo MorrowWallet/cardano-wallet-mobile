@@ -11,7 +11,7 @@ import {useSelectedWallet} from '@yoroi/wallet-manager'
 import {
   addressInfoFromAddress,
   datumInfoFromOutputCborHex,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 import * as _ from 'lodash'
 import * as React from 'react'
 

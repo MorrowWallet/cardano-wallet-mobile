@@ -1,5 +1,5 @@
-import {walletRootKeyHexFromEntropy} from '@yoroi-classic/cml-mobile-bridge'
 import {generateMnemonic, mnemonicToEntropy} from 'bip39'
+import {walletRootKeyHexFromEntropy} from 'cml-mobile-bridge'
 import {randomBytes} from 'react-native-randombytes'
 
 const mnemonicStrengh = 160

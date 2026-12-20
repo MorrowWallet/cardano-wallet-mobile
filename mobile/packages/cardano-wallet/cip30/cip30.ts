@@ -10,6 +10,8 @@ import {
 } from '@yoroi/tx'
 import {AddressHex, Balance, Branded, Portfolio, Wallet} from '@yoroi/types'
 
+import {BigNumber} from 'bignumber.js'
+import {Buffer} from 'buffer'
 import {
   addressInfoFromAddress,
   addressToHex,
@@ -21,9 +23,7 @@ import {
   transactionUnspentOutputHex,
   valueFromAmountsHex,
   valueFromHexInfoJson,
-} from '@yoroi-classic/cml-mobile-bridge'
-import {BigNumber} from 'bignumber.js'
-import {Buffer} from 'buffer'
+} from 'cml-mobile-bridge'
 
 import {identifierToAssetHex} from '../assetUtils'
 import * as cip8 from '../cip8/cip8'

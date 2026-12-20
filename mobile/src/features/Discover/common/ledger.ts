@@ -24,8 +24,8 @@ import {
   TxRequiredSignerType,
   Withdrawal,
 } from '@cardano-foundation/ledgerjs-hw-app-cardano'
-import {transactionReviewInfoJson} from '@yoroi-classic/cml-mobile-bridge'
 import {decode} from 'cbor2'
+import {transactionReviewInfoJson} from 'cml-mobile-bridge'
 
 type AddressMap = {[addressHex: string]: Array<number>}
 type JsonMap = Map<unknown, unknown>

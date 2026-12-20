@@ -1,9 +1,17 @@
 const { withPodfile, withAppBuildGradle, withDangerousMod } = require('expo/config-plugins');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
 function findLatestNDK() {
   try {
+    const explicitNdk = process.env.ANDROID_NDK_ROOT || process.env.ANDROID_NDK_HOME || process.env.NDK_HOME;
+    if (explicitNdk) {
+      if (!fs.existsSync(path.join(explicitNdk, 'source.properties'))) {
+        throw new Error(`Android NDK directory is invalid: ${explicitNdk}`);
+      }
+      return explicitNdk;
+    }
     const sdkRoot = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT || path.join(process.env.HOME, 'Library/Android/sdk');
     const ndkDir = path.join(sdkRoot, 'ndk');
 
@@ -49,6 +57,7 @@ function withAppTurboModuleProvider(config) {
 
     // Add the pod dependency after use_react_native!
     const podDependency = `  pod 'AppTurboModuleProvider', :path => '../cpp/AppTurboModuleProvider.podspec'`;
+    const cmlPodDependency = `  pod 'cml-mobile-bridge', :path => '../native/cml/cml-mobile-bridge.podspec'`;
 
     // Find the use_react_native! block and add the pod after it
     // This regex handles multiline blocks with parentheses
@@ -59,6 +68,16 @@ function withAppTurboModuleProvider(config) {
       if (match) {
         const replacement = match[1] + '\n\n' + podDependency;
         podfilePath.contents = podfilePath.contents.replace(useReactNativeRegex, replacement);
+      }
+    }
+
+    if (!podfilePath.contents.includes("pod 'cml-mobile-bridge'")) {
+      const match = podfilePath.contents.match(useReactNativeRegex);
+      if (match) {
+        podfilePath.contents = podfilePath.contents.replace(
+          useReactNativeRegex,
+          match[1] + '\n\n' + cmlPodDependency,
+        );
       }
     }
 
@@ -174,6 +193,19 @@ function withAppTurboModuleProvider(config) {
       if (fs.existsSync(sourceDir)) {
         copyDir(sourceDir, targetDir);
       }
+
+      const ndkPath = findLatestNDK();
+      if (!ndkPath) {
+        throw new Error('Android NDK is required to build the in-tree CML Rust library.');
+      }
+      execFileSync('bash', [path.join(__dirname, '../scripts/build-cml-android.sh')], {
+        cwd: config.modRequest.projectRoot,
+        stdio: 'inherit',
+        env: {
+          ...process.env,
+          ANDROID_NDK_ROOT: process.env.ANDROID_NDK_ROOT || ndkPath,
+        },
+      });
 
       return config;
     },

@@ -26,7 +26,7 @@ import {mockedTipStatusResponse} from './mocks'
 import * as pendingOverlayApi from './utxoManager/pending-utxo-overlay'
 import * as utxoManagerApi from './utxoManager/utxoManager'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   walletRootKeyHexFromEntropy: jest.fn(() => 'ab'.repeat(96)),
   derivePublicKeyFromAccountPathHex: jest.fn(() => 'cd'.repeat(32)),
   publicKeyHashHexFromRawHex: jest.fn(() => 'ef'.repeat(28)),

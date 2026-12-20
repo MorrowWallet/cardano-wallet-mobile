@@ -11,7 +11,7 @@ import {
 } from './pool-info-api-helpers'
 
 jest.mock('./pool-info-api-helpers')
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   normalizePoolIdentifier: jest.fn(),
 }))
 jest.mock('./pool-info-api', () => {

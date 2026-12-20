@@ -4,14 +4,14 @@ import {
   addressToHex,
   buildSimplePaymentTransaction,
   minimumCoinForAssets,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {
   buildSimplePaymentCml,
   minimumAdaForAssetsCml,
 } from './createSimplePaymentCml'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressToHex: jest.fn((address: string) =>
     address.includes('byron') ||
     address.startsWith('Ae2') ||
@@ -222,9 +222,8 @@ describe('buildSimplePaymentCml', () => {
   })
 
   it('normalizes legacy hex Shelley addresses before CML minimum-coin parsing', () => {
-    const {addressInfoFromAddress, minimumCoinForAssets} = jest.requireMock(
-      '@yoroi-classic/cml-mobile-bridge',
-    )
+    const {addressInfoFromAddress, minimumCoinForAssets} =
+      jest.requireMock('cml-mobile-bridge')
     addressInfoFromAddress.mockReturnValueOnce({
       bech32: 'addr_test_normalized',
     })

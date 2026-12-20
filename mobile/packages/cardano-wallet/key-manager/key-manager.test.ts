@@ -1,11 +1,11 @@
 import {
   deriveAccountPublicKeyHex,
   walletRootKeyHexFromEntropy,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {keyManager} from './key-manager'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   walletRootKeyHexFromEntropy: jest.fn(() => 'ab'.repeat(96)),
   deriveAccountPublicKeyHex: jest.fn(({purpose}) =>
     purpose === '2147485500' ? 'cip1852-public-key' : 'bip44-public-key',

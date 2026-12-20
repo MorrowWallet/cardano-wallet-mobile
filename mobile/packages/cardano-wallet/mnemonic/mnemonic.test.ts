@@ -1,8 +1,8 @@
-import {walletRootKeyHexFromEntropy} from '@yoroi-classic/cml-mobile-bridge'
+import {walletRootKeyHexFromEntropy} from 'cml-mobile-bridge'
 
 import {generateAdaMnemonic, getMasterKeyFromMnemonic} from './mnemonic'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   // Matches the fixed CML root-key vector in the native bridge's Rust tests for 0x11 entropy.
   walletRootKeyHexFromEntropy: jest.fn(
     () =>

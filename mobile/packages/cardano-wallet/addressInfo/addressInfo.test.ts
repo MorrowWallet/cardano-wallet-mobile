@@ -1,4 +1,4 @@
-import {addressInfoFromAddress} from '@yoroi-classic/cml-mobile-bridge'
+import {addressInfoFromAddress} from 'cml-mobile-bridge'
 
 import {
   addressUsesStakingKey,
@@ -7,7 +7,7 @@ import {
   toCardanoAddressInfo,
 } from './addressInfo'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   addressInfoFromAddress: jest.fn(),
 }))
 

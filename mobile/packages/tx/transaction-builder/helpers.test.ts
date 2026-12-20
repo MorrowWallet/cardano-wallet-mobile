@@ -25,7 +25,7 @@ import {
   sortUtxosByAda,
 } from './helpers'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({}))
+jest.mock('cml-mobile-bridge', () => ({}))
 
 describe('transaction builder helpers', () => {
   const createMockUtxo = (

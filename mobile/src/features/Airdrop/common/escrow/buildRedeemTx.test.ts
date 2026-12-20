@@ -1,8 +1,8 @@
-import {buildEscrowRedeemTransactionCml} from '@yoroi-classic/cml-mobile-bridge'
+import {buildEscrowRedeemTransactionCml} from 'cml-mobile-bridge'
 
 import {buildEscrowRedeemTx} from './buildRedeemTx'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   buildEscrowRedeemTransactionCml: jest.fn(() => ({
     cborHex: 'cml-unsigned-tx',
     fee: '1',

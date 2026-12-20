@@ -2,7 +2,7 @@ import {toAssetNameHex, toPolicyId} from '@yoroi/api'
 import type {ModernUtxo} from '@yoroi/tx'
 import type {Portfolio} from '@yoroi/types'
 
-import {transactionUnspentOutputHex} from '@yoroi-classic/cml-mobile-bridge'
+import {transactionUnspentOutputHex} from 'cml-mobile-bridge'
 
 /** Serialize a wallet UTxO as CIP-30 CBOR through CML. */
 export function serializeModernUtxoCml(

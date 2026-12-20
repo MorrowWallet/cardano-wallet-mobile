@@ -1,4 +1,4 @@
-import {hashPlutusDataCborHex} from '@yoroi-classic/cml-mobile-bridge'
+import {hashPlutusDataCborHex} from 'cml-mobile-bridge'
 
 import {getDatumHash} from './parsing'
 import type {Datum} from './types'

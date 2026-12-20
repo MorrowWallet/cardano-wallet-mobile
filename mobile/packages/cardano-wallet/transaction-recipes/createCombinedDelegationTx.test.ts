@@ -1,12 +1,12 @@
 import {addCertificate} from '@yoroi/tx'
 import {Wallet} from '@yoroi/types'
 
-import {normalizePoolIdentifier} from '@yoroi-classic/cml-mobile-bridge'
 import BigNumber from 'bignumber.js'
+import {normalizePoolIdentifier} from 'cml-mobile-bridge'
 
 import {createCombinedDelegationTx} from './createCombinedDelegationTx'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({
+jest.mock('cml-mobile-bridge', () => ({
   normalizePoolIdentifier: jest.fn(() => ({
     id: 'pool1normalized',
     hash: 'bb'.repeat(28),

@@ -5,7 +5,7 @@ import MockAdapter from 'axios-mock-adapter'
 
 import {filterUsedAddresses} from './api'
 
-jest.mock('@yoroi-classic/cml-mobile-bridge', () => ({}))
+jest.mock('cml-mobile-bridge', () => ({}))
 
 const mockAxios = new MockAdapter(axios)
 const previousBackendUrl = process.env.EXPO_PUBLIC_CARDANO_WALLET_BACKEND_URL

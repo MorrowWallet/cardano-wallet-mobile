@@ -5,7 +5,7 @@ import {Address, AddressBech32, AddressHex} from '@yoroi/types'
 import {
   addressInfoFromAddress,
   stakeCredentialHexFromAddress,
-} from '@yoroi-classic/cml-mobile-bridge'
+} from 'cml-mobile-bridge'
 
 import {Addressing} from '../types'
 
