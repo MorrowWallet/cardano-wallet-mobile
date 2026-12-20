@@ -127,6 +127,7 @@ include(${MSL_BRIDGE_PATH}/emurgo-msl-mobile-bridge.cmake)
 target_include_directories(cxx_modules_loader PRIVATE
         ${CML_BRIDGE_PATH}/cpp
         ${CML_BRIDGE_PATH}/android/build/generated/source/codegen/jni
+        ${CML_BRIDGE_PATH}/android/build/generated/source/codegen/jni/react/renderer/components/RNCmlMobileBridgeSpec
         ${CML_BRIDGE_PATH}/rust/include)
 
 target_link_libraries(cxx_modules_loader

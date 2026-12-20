@@ -5,6 +5,13 @@ const path = require('path');
 
 function findLatestNDK() {
   try {
+    const explicitNdk = process.env.ANDROID_NDK_ROOT || process.env.ANDROID_NDK_HOME || process.env.NDK_HOME;
+    if (explicitNdk) {
+      if (!fs.existsSync(path.join(explicitNdk, 'source.properties'))) {
+        throw new Error(`Android NDK directory is invalid: ${explicitNdk}`);
+      }
+      return explicitNdk;
+    }
     const sdkRoot = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT || path.join(process.env.HOME, 'Library/Android/sdk');
     const ndkDir = path.join(sdkRoot, 'ndk');
 

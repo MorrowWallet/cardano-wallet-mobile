@@ -17,7 +17,6 @@ sha2 = "=0.9.1"
 serde = { version = "1.0", features = ["derive"] }
 byteorder = "1.4.3"
 base64 = "0.20.0"
-# tag = "2.3.1"
 
 [lib]
 name = "react_native_haskell_shelley"

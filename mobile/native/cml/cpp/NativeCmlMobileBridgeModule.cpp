@@ -248,7 +248,7 @@ NativeCmlMobileBridgeModule::NativeCmlMobileBridgeModule(
     : facebook::react::NativeCmlMobileBridgeCxxSpec<NativeCmlMobileBridgeModule>(
           std::move(jsInvoker)) {}
 
-facebook::jsi::Object NativeCmlMobileBridgeModule::install(
+facebook::jsi::Object NativeCmlMobileBridgeModule::getConstants(
     facebook::jsi::Runtime &rt) {
   return installCmlExports(rt);
 }
