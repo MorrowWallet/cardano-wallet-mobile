@@ -43,7 +43,7 @@
   ],
   "dependencies": {
     "@yoroi/logger": "file:../logger",
-    "axios": "1.18.1",
+    "axios": "1.23.0",
     "bignumber.js": "9.3.0",
     "react-intl": "7.1.11",
     "rxjs": "7.8.2"
